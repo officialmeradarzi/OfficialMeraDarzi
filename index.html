@@ -6,10 +6,9 @@
 <meta name="claude:search" content="Mera Darzi is a tailor shop app for ladies and gents tailors. It stores customer measurements, takes orders with several suits per order, lets the tailor add custom stitching types and accessories, makes a slip with the shop name, tracks stitching and sends WhatsApp reminders. It supports Hindi, English, Punjabi and Hinglish and looks like a stitched maroon and gold tailor's bill book with the thread, needle, scissors and tape measure logo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
-<script>window.MD_FIREBASE={apiKey:"PASTE_API_KEY",authDomain:"PASTE_PROJECT.firebaseapp.com",projectId:"PASTE_PROJECT_ID",storageBucket:"PASTE_PROJECT.appspot.com",messagingSenderId:"PASTE",appId:"PASTE_APP_ID"};</script>
+<script>window.MD_FIREBASE={apiKey:"AIzaSyBnpO5x7gUb0CNMVDdeloRQUmXJZcCtQBQ",authDomain:"official-mera-darzi.firebaseapp.com",projectId:"official-mera-darzi",storageBucket:"official-mera-darzi.firebasestorage.app",messagingSenderId:"84784983938",appId:"1:84784983938:web:263d146f9d7ef1a37a299b"};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <style>
 :root{--ink:#6b1426;--tape:#e0b04f;--bg:#f7efe0;--card:#fffaf0;--line:#c4a25a;--txt:#6b1426;--mut:#7a6a58;--ok:#1f8a4c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#3a0a15;--bg:#1c0e13;--card:#2a141b;--line:#7a5a2a;--txt:#f7efe0;--mut:#b9a98c;--ok:#4cc585;color-scheme:dark}}
@@ -149,20 +148,24 @@ wa_r:'तैयार है (WhatsApp)|Ready (WhatsApp)',wa_b:'बाकी र
 lastm:'पिछला नाप|Last measurements',cuh:'पुराने ऑर्डर|Past orders',cloth:'कपड़े की फोटो|Cloth photo',dsgn:'डिज़ाइन की फोटो|Design photo',nt:'नोट|Note|ਨੋਟ|Note',
 sgn:'साइन आउट|Sign out|ਸਾਈਨ ਆਉਟ|Sign out',gl:'Google से लॉगिन|Sign in with Google',pw:'पासवर्ड|Password',cra:'नया अकाउंट|Create account',phn:'फोन OTP (वैकल्पिक)|Phone OTP (optional)',sotp:'OTP भेजें|Send OTP',cotp:'OTP जाँचें|Verify OTP',
 offl:'ऑफ़लाइन — नेट आने पर सिंक होगा|Offline — will sync when online',coff:'ऑफ़लाइन चलाएँ (पिछला अकाउंट)|Continue offline (last account)',stgs:'स्टेज के नाम|Stage names',
+px:'ऑर्डर प्रीफ़िक्स|Order prefix|ਆਰਡਰ ਪ੍ਰੀਫ਼ਿਕਸ|Order prefix',pxh:'हर ऑर्डर नंबर से पहले लगेगा, जैसे ABC-123|Shown before every order number, e.g. ABC-123|ਹਰ ਆਰਡਰ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਲੱਗੇਗਾ, ਜਿਵੇਂ ABC-123|Har order number se pehle lagega, jaise ABC-123',
+cuthere:'यहाँ से काटें|cut here|ਇੱਥੋਂ ਕੱਟੋ|yahan se kaato',longpress:'फोटो दबाकर रखें और सेव करें, या नीचे डाउनलोड/शेयर करें|Press and hold the image to save it, or use Download / Share below|ਫੋਟੋ ਦਬਾ ਕੇ ਰੱਖੋ ਤੇ ਸੇਵ ਕਰੋ, ਜਾਂ ਹੇਠਾਂ Download/Share ਵਰਤੋ|Photo daba ke rakho aur save karo, ya neeche Download/Share use karo',download:'डाउनलोड|Download|ਡਾਊਨਲੋਡ|Download',shareb:'शेयर|Share|ਸ਼ੇਅਰ|Share',
 recp:'ग्राहक रसीद|Customer receipt',tslip:'दर्ज़ी पर्ची|Tailor slip',shimg:'फोटो शेयर / डाउनलोड|Share / download image',wsend:'WhatsApp खोलें|Open WhatsApp',done:'पूरा|Done',pay1:'पेमेंट|Payments',
 cloudon:'क्लाउड सिंक चालू है।|Cloud sync is on.',locsave:'डेटा सिर्फ इस फ़ोन में है (Firebase सेट नहीं)।|Data is on this phone only (Firebase not set up).',
-chlang:'भाषा बदलें|Change language|ਭਾਸ਼ਾ ਬਦਲੋ|Language badlo',acct:'एक्सेसरीज़ (ऊपर)|Accessories (top)|ਐਕਸੈਸਰੀਜ਼ (ਉੱਪਰ)|Accessories (top)',accb:'एक्सेसरीज़ (नीचे)|Accessories (bottom)|ਐਕਸੈਸਰੀਜ਼ (ਥੱਲੇ)|Accessories (bottom)',
+chlang:'भाषा बदलें|Change language|ਭਾਸ਼ਾ ਬਦਲੋ|Language badlo',scopen:'कैमरा QR पर रखें|Point camera at QR|ਕੈਮਰਾ QR ਤੇ ਰੱਖੋ|Camera QR par rakho',scerr:'स्कैनर लोड नहीं हुआ, नीचे नंबर डालें|Scanner failed to load, type the number below|ਸਕੈਨਰ ਲੋਡ ਨਹੀਂ ਹੋਇਆ, ਹੇਠਾਂ ਨੰਬਰ ਪਾਓ|Scanner load nahi hua, neeche number daalo',scnocam:'कैमरा नहीं मिला, नीचे नंबर डालें|Camera not available, type the number below|ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ, ਹੇਠਾਂ ਨੰਬਰ ਪਾਓ|Camera nahi mila, neeche number daalo',ortyp:'या ऑर्डर नं. टाइप करें|Or type order no.|ਜਾਂ ਆਰਡਰ ਨੰ. ਟਾਈਪ ਕਰੋ|Ya order no. type karo',reprint:'दोबारा प्रिंट|Reprint|ਦੁਬਾਰਾ ਪ੍ਰਿੰਟ|Dobara print',acct:'एक्सेसरीज़ (ऊपर)|Accessories (top)|ਐਕਸੈਸਰੀਜ਼ (ਉੱਪਰ)|Accessories (top)',accb:'एक्सेसरीज़ (नीचे)|Accessories (bottom)|ਐਕਸੈਸਰੀਜ਼ (ਥੱਲੇ)|Accessories (bottom)',
 l_su:'सूट / ऊपर के प्रकार|Suit / top types|ਸੂਟ / ਉੱਪਰ ਦੀਆਂ ਕਿਸਮਾਂ|Suit / top types',l_bt:'नीचे के प्रकार|Bottom types|ਥੱਲੇ ਦੀਆਂ ਕਿਸਮਾਂ|Bottom types'};
 const L=()=>D.s.L;
 const ln=s=>{const a=String(s).split('|');return a[L()]||(L()==3?a[1]:a[0])};
 const t=k=>ln(S[k]||k);
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const today=()=>iso(new Date());
 const fd=d=>d?d.split('-').reverse().join('/'):'';
-let tab='home',editId=0,OD=null,W={},WG='',CG='',SHW=new Set(),EM=0,U=null,TF='all',TQ='',RP='d',CE='',VW=0,STM=null,UN=[];
+let tab='track',editId=0,OD=null,W={},WG='',CG='',SHW=new Set(),EM=0,U=null,TF='all',TQ='',RP='d',CE='',VW=0,STM=null,UN=[];
 const CFG=window.MD_FIREBASE,ON=!!(CFG&&CFG.apiKey&&!/^PASTE/.test(CFG.apiKey));
 const KEY=()=>'md3_'+(U?U.uid:'local'),trio=T;
 const cust=o=>D.c.find(x=>x.id==o.cid)||{n:'?',p:'',a:'',m:{},g:'f',no:'-'},ord=n=>D.o.find(x=>x.n==n);
 const tot=o=>o.it.reduce((a,i)=>a+i.pr,0),bal=o=>tot(o)-o.adv,sym=g=>g=='m'?'♂':'♀';
+const onum=n=>(D.s.px?D.s.px+'-':'')+n;
+const suggestPx=(s1,s2)=>{const w=(s1||s2||'').toUpperCase().replace(/[^A-Z]/g,'');return (w.slice(0,3)||'MD')}
 const hasT=o=>o.it.some(i=>i.su),hasB=o=>o.it.some(i=>i.bt);
 const os=o=>{const a=[];if(hasT(o))a.push(o.s1||0);if(hasB(o))a.push(o.s2||0);return a.length?Math.min(...a):0};
 const sn=i=>ln(D.stg[i]||''),ft=ms=>new Date(ms).toLocaleString([],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -219,18 +222,20 @@ addEventListener('online',render);addEventListener('offline',render);
 /* ---- global search ---- */
 function gs(){const q=$('#gs').value.trim().toLowerCase(),r=$('#sr');if(!q){r.classList.remove('on');return}
  const dg=q.replace(/\D/g,''),cs=D.c.filter(c=>c.n.toLowerCase().includes(q)||(c.a||'').toLowerCase().includes(q)||(dg&&(c.p||'').replace(/\D/g,'').includes(dg))).slice(0,8),
- od=D.o.filter(o=>(dg&&String(o.n).includes(dg))||cust(o).n.toLowerCase().includes(q)).slice(0,8);
- r.innerHTML=(cs.length?`<h4>${t('home')}</h4>`+cs.map(c=>`<div class="item" onclick="gsx();cuView(${c.id})"><div><b>${sym(c.g)} ${E(c.n)}</b><div class="mut">${E(c.p)} · ${E(c.a)}</div></div></div>`).join(''):'')+(od.length?`<h4>${t('orders')}</h4>`+od.map(o=>`<div class="item" onclick="gsx();ordView(${o.n})"><div><b>#${o.n} ${E(cust(o).n)}</b><div class="mut">${fd(o.dl)} · ₹${bal(o)}</div></div></div>`).join(''):'')||`<p class="mut" style="padding:10px">${t('noc')}</p>`;r.classList.add('on')}
+ od=D.o.filter(o=>(dg&&(String(o.n).includes(dg)||onum(o.n).toLowerCase().replace(/[^a-z0-9]/g,'').includes(dg)))||onum(o.n).toLowerCase().includes(q)||cust(o).n.toLowerCase().includes(q)).slice(0,8);
+ r.innerHTML=(cs.length?`<h4>${t('home')}</h4>`+cs.map(c=>`<div class="item" onclick="gsx();cuView(${c.id})"><div><b>${sym(c.g)} ${E(c.n)}</b><div class="mut">${E(c.p)} · ${E(c.a)}</div></div></div>`).join(''):'')+(od.length?`<h4>${t('orders')}</h4>`+od.map(o=>`<div class="item" onclick="gsx();ordView(${o.n})"><div><b>#${onum(o.n)} ${E(cust(o).n)}</b><div class="mut">${fd(o.dl)} · ₹${bal(o)}</div></div></div>`).join(''):'')||`<p class="mut" style="padding:10px">${t('noc')}</p>`;r.classList.add('on')}
 function gsx(){$('#gs').value='';$('#sr').classList.remove('on')}
 /* ---- QR scan ---- */
-function scan(){$('#sh2').innerHTML=`<h2>📷 ${t('scan')}</h2><video id="vd" playsinline muted style="width:100%;border-radius:8px"></video><canvas id="cv" hidden></canvas><label>${t('ono')}</label><input id="mn2" inputmode="numeric"><button class="btn" onclick="gon($('#mn2').value)">${t('ok')}</button><button class="btn sec" onclick="scx()">${t('close')}</button>`;$('#md2').classList.add('on');
- navigator.mediaDevices&&navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{STM=s;const v=$('#vd');v.srcObject=s;v.play();lp()}).catch(()=>{})}
-function lp(){const v=$('#vd');if(!STM||!v)return;if(v.videoWidth){const cv=$('#cv');cv.width=v.videoWidth;cv.height=v.videoHeight;const x=cv.getContext('2d');x.drawImage(v,0,0);const im=x.getImageData(0,0,cv.width,cv.height),r=window.jsQR&&jsQR(im.data,im.width,im.height);if(r&&/^\d+$/.test(r.data.trim())){gon(r.data.trim());return}}requestAnimationFrame(lp)}
+function scan(){$('#sh2').innerHTML=`<h2>📷 ${t('scan')}</h2><div style="position:relative"><video id="vd" playsinline muted autoplay style="width:100%;border-radius:8px;background:#000"></video><div id="sc_st" class="mut" style="position:absolute;left:8px;bottom:8px;background:#0008;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px">${t('scopen')}</div></div><canvas id="cv" hidden></canvas><label style="margin-top:10px">${t('ortyp')}</label><input id="mn2" inputmode="numeric" onkeydown="if(event.key=='Enter')gon(this.value)"><button class="btn" onclick="gon($('#mn2').value)">${t('ok')}</button><button class="btn sec" onclick="scx()">${t('close')}</button>`;$('#md2').classList.add('on');STM=null;
+ if(!window.jsQR){$('#sc_st').textContent=t('scerr');return}
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('#sc_st').textContent=t('scnocam');return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{STM=s;const v=$('#vd');v.srcObject=s;v.onloadedmetadata=()=>{v.play().catch(()=>{});requestAnimationFrame(lp)}}).catch(()=>{const e=$('#sc_st');if(e)e.textContent=t('scnocam')})}
+function lp(){const v=$('#vd');if(!STM||!v||!$('#md2').classList.contains('on'))return;if(v.videoWidth){const cv=$('#cv');cv.width=v.videoWidth;cv.height=v.videoHeight;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0);const im=x.getImageData(0,0,cv.width,cv.height),r=jsQR(im.data,im.width,im.height,{inversionAttempts:'attemptBoth'});if(r&&r.data&&/\d+\s*$/.test(r.data.trim())){gon(r.data.trim());return}}requestAnimationFrame(lp)}
 function scx(){if(STM){STM.getTracks().forEach(k=>k.stop());STM=null}$('#md2').classList.remove('on')}
-function gon(v){scx();const o=ord(+v);if(o)ordView(o.n);else toast('nof')}
+function gon(v){v=String(v).trim();const m=v.match(/(\d+)\s*$/);if(!m)return;scx();const o=ord(+m[1]);if(o)ordView(o.n);else toast('nof')}
 /* ---- home: deliveries + add customer ---- */
 function dlv(){const td=today(),tm=iso(new Date(Date.now()+864e5)),a=D.o.filter(o=>os(o)<5);
- const row=o=>`<div class="item" onclick="ordView(${o.n})" style="cursor:pointer"><div><b>#${o.n} ${E(cust(o).n)}</b><div class="mut">${hasT(o)?sn(o.s1)+' ':''}${hasB(o)?'/ '+sn(o.s2):''}</div></div><b>₹${bal(o)}</b></div>`;
+ const row=o=>`<div class="item" onclick="ordView(${o.n})" style="cursor:pointer"><div><b>#${onum(o.n)} ${E(cust(o).n)}</b><div class="mut">${hasT(o)?sn(o.s1)+' ':''}${hasB(o)?'/ '+sn(o.s2):''}</div></div><b>₹${bal(o)}</b></div>`;
  const G=[['dtoday',a.filter(o=>o.dl==td),''],['dtom',a.filter(o=>o.dl==tm),''],['dlate',a.filter(o=>o.dl&&o.dl<td),'color:#c8323c']];
  return `<div class="card"><h2>📅 ${t('dtoday')}</h2>${G.map(g=>`<div class="mut" style="margin-top:8px;font-weight:700;${g[2]}">${t(g[0])} (${g[1].length})</div>${g[1].map(row).join('')}`).join('')}</div>`}
 function vHome(){const c=D.c.find(x=>x.id==editId)||{m:{}};WG=gOf(c);W={...c.m};SHW=new Set();RE.pm=0;
@@ -250,7 +255,7 @@ function cuView(id){const c=D.c.find(x=>x.id==id),os2=D.o.filter(o=>o.cid==id).r
  $('#sh').innerHTML=`<h2>${sym(c.g)} ${E(c.n)}</h2><p class="mut">${E(c.p)} · ${E(c.a)}<br>${t('mno')} M-${c.no} · ${fd(c.d)}</p>
  <div class="chips"><button class="chip on" onclick="mclose();go('order');pick(${id})">🧵 ${t('order')}</button><button class="chip" onclick="mclose();tab='home';editId=${id};render();scrollTo(0,0)">✎ ${t('editc')}</button></div>
  <h3>${t('lastm')}</h3>${D.ms.filter(d=>alw(d,c.g)&&c.m[d.k]).map(d=>`<div class="item"><span>${E(ln(lab(d,c.g)))}</span><b>${E(c.m[d.k])}</b></div>`).join('')||`<p class="mut">${t('nn')}</p>`}
- <h3>${t('cuh')} (${os2.length})</h3>${os2.map(o=>`<div class="item" onclick="ordView(${o.n})" style="cursor:pointer"><div><b>#${o.n}</b> ${fd(o.d)}<div class="mut">${o.it.map(i=>E(ln(i.su||i.bt))).join(', ')}</div></div><b>₹${tot(o)}</b></div>`).join('')}
+ <h3>${t('cuh')} (${os2.length})</h3>${os2.map(o=>`<div class="item" onclick="ordView(${o.n})" style="cursor:pointer"><div><b>#${onum(o.n)}</b> ${fd(o.d)}<div class="mut">${o.it.map(i=>E(ln(i.su||i.bt))).join(', ')}</div></div><b>₹${tot(o)}</b></div>`).join('')}
  <button class="btn sec" onclick="mclose()">${t('close')}</button>`;$('#md').classList.add('on')}
 /* ---- new order ---- */
 function vOrder(){if(!D.s.pro){$('#mn').innerHTML=`<div class="card"><h2>★ Pro</h2><p>${t('lock')}</p><button class="btn" onclick="D.s.pro=1;save();render()">${t('unlock')}</button></div>`;return}
@@ -298,30 +303,70 @@ const WM={n:['नमस्ते {n}, आपका ऑर्डर नं. {o} �
 r:['नमस्ते {n}, आपका ऑर्डर नं. {o} तैयार है। कृपया ले जाएँ।{x} - {s}','Hello {n}, your order no. {o} is ready. Please collect it.{x} - {s}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {n}, ਤੁਹਾਡਾ ਆਰਡਰ ਨੰ. {o} ਤਿਆਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਲੈ ਜਾਓ।{x} - {s}','Namaste {n}, aapka order no. {o} taiyar hai. Kripya le jaiye.{x} - {s}'],
 b:['नमस्ते {n}, ऑर्डर नं. {o} की बाकी रकम ₹{b} है। कृपया जमा करें। - {s}','Hello {n}, balance ₹{b} is pending for order no. {o}. Please pay. - {s}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {n}, ਆਰਡਰ ਨੰ. {o} ਦੀ ਬਾਕੀ ਰਕਮ ₹{b} ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਮ੍ਹਾ ਕਰੋ। - {s}','Namaste {n}, order no. {o} ka baaki ₹{b} hai. Kripya jama karein. - {s}']};
 function waurl(o,c,k){const b=bal(o),V={n:c.n,o:o.n,p:o.it.length+' '+t('pcs'),d:fd(o.dl),t:tot(o),a:o.adv,b,s:D.s.shop||'Mera Darzi',x:b>0?[' बाकी ₹'+b+'।',' Balance ₹'+b+'.',' ਬਾਕੀ ₹'+b+'।',' Baaki ₹'+b+'.'][L()]:''};
- const m=WM[k][L()].replace(/\{(\w)\}/g,(_,z)=>V[z]);return 'https://wa.me/91'+String(c.p||'').replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m)}
+ V.o=onum(o.n);const m=WM[k][L()].replace(/\{(\w)\}/g,(_,z)=>V[z]);return 'https://wa.me/91'+String(c.p||'').replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m)}
 /* ---- receipt + tailor slip (58 mm) ---- */
-function qr(n){try{const q=qrcode(0,'M');q.addData(String(n));q.make();return `<div class="qr">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}</div>`}catch(_){return `<div class="c big">${n}</div>`}}
-function recHTML(o,c){return `<div id="rc"><div class="rul"></div><div class="c" style="margin-top:6px">${mark(BW,60)}</div><h3>Mera Darzi</h3><div class="c">मेरा दर्ज़ी</div><div class="c" style="margin:4px 0"><span class="tg">${E(D.s.shop||'—')}</span><br>${E(D.s.ph)}${D.s.ad?'<br><small>'+E(D.s.ad)+'</small>':''}</div>
- <div class="bx c"><small>${t('ono')}</small><div class="ono">${o.n}</div></div>
- <div class="rw"><span>${t('name')}</span><b>${E(c.n)}</b></div><div class="rw"><span>${t('pcs1')}</span><b>${o.it.length} ${t('pcs')}</b></div><div class="rw"><span>${t('date')}</span><b>${fd(o.d)}</b></div>
- <div class="bx c bl"><small>${t('dl')}</small><div class="dd">${fd(o.dl)||'—'}</div></div>
- <div class="rw"><span>${t('tot')}</span><b>₹${tot(o)}</b></div><div class="rw"><span>${t('adv')}</span><b>₹${o.adv}</b></div><div class="rw bk"><span>${t('bal')}</span><b>₹${bal(o)}</b></div>
- <div class="c" style="margin:8px 0 4px">${t('thanks')}</div><div class="rul"></div></div>`}
 const BK=['salwar','paj','plen','poncha','thigh','knee','pl','pw'],BB=BK.concat(['hip','waist']);
-function slipHTML(o,c){const mv=b=>D.ms.filter(d=>o.m[d.k]&&alw(d,o.g)&&(b?BB.includes(d.k):!BK.includes(d.k)));
- const lines=b=>o.it.map((i,x)=>{if(b?!i.bt:!i.su)return '';const nm=b?E(ln(i.bt))+(i.pn?' <small>('+E(ln(i.pn))+')</small>':''):E(ln(i.su)),ac=(b?(i.ab||[]):i.ac).map(a=>E(ln(a))),ex=b?[]:[i.sl&&E(ln(i.sl)),i.nk&&E(ln(i.nk))].filter(Boolean);
-  return `<div class="st2"><b>${o.it.length>1?(x+1)+'. ':''}${nm}</b>${ex.length?'<div class="m2">'+ex.join(' · ')+'</div>':''}${ac.length?'<div class="ac">'+ac.map(a=>'■ '+a).join('&nbsp; ')+'</div>':''}</div>`}).join('');
- const part=b=>`<div class="pt"><div class="hr2"><div style="flex:1"><span class="tg">${t(b?(o.g=='m'?'botm':'bot'):(o.g=='m'?'topm':'suit'))}</span><div class="ono">${o.n}</div><b>${E(c.n)}</b></div>${qr(o.n)}</div>
- <div class="g3"><div class="bx c"><small>${t('date')}</small><br><b>${fd(o.d)}</b></div><div class="bx c bl"><small>${t('dl')}</small><br><b>${fd(o.dl)||'—'}</b></div></div>${lines(b)}
- <div class="mg">${mv(b).map(d=>`<div><span>${E(ln(lab(d,o.g)))}</span><b>${E(o.m[d.k])}</b></div>`).join('')}</div>${o.nt?`<div><small>${E(o.nt)}</small></div>`:''}</div>`;
- return `<div id="rc"><div class="rul"></div>${hasT(o)?part(0):''}${hasT(o)&&hasB(o)?'<div class="cut"><span>✂</span></div>':''}${hasB(o)?part(1):''}<div class="rul"></div></div>`}
-async function shareImg(sel,name){try{const cv=await html2canvas($(sel),{scale:2,backgroundColor:'#fff'});cv.toBlob(async b=>{const f=new File([b],name+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(_){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})}catch(_){toast('err')}}
+/* ---- bulletproof canvas renderer: draws the exact pixels that get shared/downloaded, no DOM capture, no fonts/CORS risk ---- */
+const PXW=384; // standard 58mm thermal printer pixel width
+function qrMat(data){try{const q=qrcode(0,'M');q.addData(String(data));q.make();const n=q.getModuleCount();return {n,get:(r,c)=>q.isDark(r,c)}}catch(_){return null}}
+function newDrawer(w){const PAD=16;const cv=document.createElement('canvas');cv.width=w;cv.height=2600;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,2600);x.textBaseline='top';let y=16;
+ const wrap=(s,font,maxW)=>{x.font=font;const words=String(s).split(' '),out=[];let line='';for(const wd of words){const test=line?line+' '+wd:wd;if(x.measureText(test).width>maxW&&line){out.push(line);line=wd}else line=test}if(line)out.push(line);return out};
+ const D2={cv,x,y:()=>y};
+ D2.text=(s,o)=>{o=o||{};const font=o.font||'15px sans-serif';x.font=font;x.textAlign=o.align||'left';x.fillStyle=o.color||'#000';
+  const maxW=w-PAD*2,lines=o.nowrap?[String(s)]:wrap(s,font,maxW),lh=o.lh||Math.round(parseInt(font.match(/\d+/)||[15])*1.32);
+  for(const ln2 of lines){const xx=o.align=='center'?w/2:(o.align=='right'?w-PAD:PAD);x.fillText(ln2,xx,y);y+=lh}
+  return y};
+ D2.gap=px=>{y+=px};
+ D2.hr=dashed=>{x.save();x.strokeStyle='#000';x.lineWidth=dashed?2.5:1.2;if(dashed)x.setLineDash([7,5]);x.beginPath();x.moveTo(PAD,y+4);x.lineTo(w-PAD,y+4);x.stroke();x.restore();y+=14};
+ D2.row=(a,b,o)=>{o=o||{};const font=o.font||'14px sans-serif';x.font=font;x.textAlign='left';x.fillStyle='#000';x.fillText(a,PAD,y);x.font='bold '+font;x.textAlign='right';x.fillText(String(b),w-PAD,y);y+=o.lh||20};
+ D2.box=(label,val,o)=>{o=o||{};const h=o.h||44;x.save();x.lineWidth=2;x.strokeStyle='#000';if(o.fill){x.fillStyle='#000';x.fillRect(PAD,y,w-PAD*2,h)}x.strokeRect(PAD,y,w-PAD*2,h);
+  x.fillStyle=o.fill?'#fff':'#000';x.font='11px sans-serif';x.textAlign='center';x.fillText(label,w/2,y+6);
+  x.font=o.vfont||'bold 22px sans-serif';x.fillText(String(val),w/2,y+20);y+=h+10};
+ D2.qr=(data,size)=>{const m=qrMat(data),px0=(w-size)/2;x.fillStyle='#000';if(!m){x.font='bold 12px sans-serif';x.textAlign='center';x.fillText(String(data),w/2,y);y+=20;return}
+  const cell=size/m.n;for(let r=0;r<m.n;r++)for(let c=0;c<m.n;c++)if(m.get(r,c))x.fillRect(px0+c*cell,y+r*cell,cell+0.6,cell+0.6);y+=size+8};
+ D2.finish=()=>{const out=document.createElement('canvas');out.width=w;out.height=Math.ceil(y+16);const ox=out.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,w,out.height);ox.drawImage(cv,0,0);return out};
+ return D2}
+function recCanvas(o,c){const d=newDrawer(PXW);
+ d.text('Mera Darzi',{font:'bold 28px serif',align:'center'});d.text('मेरा दर्ज़ी',{font:'16px sans-serif',align:'center'});d.gap(4);
+ d.text(D.s.shop||'—',{font:'bold 15px sans-serif',align:'center'});if(D.s.ph)d.text(D.s.ph,{font:'12px sans-serif',align:'center'});
+ d.gap(6);d.hr();d.box(t('ono'),onum(o.n),{h:52,vfont:'bold 30px sans-serif'});
+ d.row(t('name'),c.n);d.row(t('pcs1'),o.it.length+' '+t('pcs'));d.row(t('date'),fd(o.d));d.gap(4);
+ d.box(t('dl'),fd(o.dl)||'—',{fill:true,h:42,vfont:'bold 22px sans-serif'});d.hr();
+ d.row(t('tot'),'₹'+tot(o));d.row(t('adv'),'₹'+o.adv);d.gap(4);
+ d.box(t('bal'),'₹'+bal(o),{fill:true,h:44,vfont:'bold 24px sans-serif'});d.gap(6);
+ d.text(t('thanks'),{align:'center',font:'13px sans-serif'});
+ return d.finish()}
+function slipCanvas(o,c){const d=newDrawer(PXW),mv=b=>D.ms.filter(dd=>o.m[dd.k]&&alw(dd,o.g)&&(b?BB.includes(dd.k):!BK.includes(dd.k)));
+ const part=b=>{d.text(t(b?(o.g=='m'?'botm':'bot'):(o.g=='m'?'topm':'suit')),{font:'bold 13px sans-serif',align:'center'});d.gap(2);
+  d.text(onum(o.n),{font:'bold 34px sans-serif',align:'center'});d.text(c.n,{font:'bold 17px sans-serif',align:'center'});d.gap(4);
+  d.row(t('date'),fd(o.d));d.row(t('dl'),fd(o.dl)||'—');d.hr();
+  o.it.forEach((i,x)=>{if(b?!i.bt:!i.su)return;
+   const nm=b?ln(i.bt)+(i.pn?' ('+ln(i.pn)+')':''):ln(i.su);
+   d.text((o.it.length>1?(x+1)+'. ':'')+nm,{font:'bold 16px sans-serif'});
+   const ex=b?[]:[i.sl&&ln(i.sl),i.nk&&ln(i.nk)].filter(Boolean);if(ex.length)d.text(ex.join(' · '),{font:'13px sans-serif',color:'#333'});
+   const ac=(b?(i.ab||[]):i.ac).map(a=>ln(a));if(ac.length)d.text('■ '+ac.join('   ■ '),{font:'13px sans-serif'});
+   d.gap(4)});
+  d.hr();mv(b).forEach(dd=>d.row(ln(lab(dd,o.g)),o.m[dd.k],{font:'13px sans-serif',lh:19}));
+  if(o.nt)d.text('📝 '+o.nt,{font:'12px sans-serif'});
+  d.gap(6);d.qr(onum(o.n),126);d.gap(8)};
+ if(hasT(o))part(false);
+ if(hasT(o)&&hasB(o)){d.hr(true);d.text('✂ '+t('cuthere'),{font:'11px sans-serif',align:'center',color:'#555'});d.gap(6)}
+ if(hasB(o))part(true);
+ return d.finish()}
+let EXC=null;
+function exportShow(title,cv,name){EXC=cv;$('#sh').innerHTML=`<h3 class="np">${title}</h3><div style="overflow:auto;border:1px solid #0002;border-radius:8px"><img id="exim" src="${cv.toDataURL('image/png')}" style="width:100%;display:block"></div><p class="mut np">${t('longpress')}</p><div class="np g2"><button class="btn" onclick="exDl('${name}')">⬇ ${t('download')}</button><button class="btn sec" onclick="exSh('${name}')">📤 ${t('shareb')}</button></div>`}
+function exDl(name){if(!EXC)return;try{const a=document.createElement('a');a.href=EXC.toDataURL('image/png');a.download=name+'.png';document.body.appendChild(a);a.click();a.remove();toast('saved')}catch(_){toast('err')}}
+function exSh(name){if(!EXC)return;EXC.toBlob(async b=>{if(!b)return toast('err');const f=new File([b],name+'.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e&&e.name=='AbortError')return}}
+ try{window.open(EXC.toDataURL('image/png'),'_blank')}catch(_){toast('err')}})}
 function flow(n,s){const o=ord(n),c=cust(o);
- if(s==1)$('#sh').innerHTML=`<h3 class="np">1/3 · ${t('recp')}</h3><div style="overflow:auto">${recHTML(o,c)}</div><div class="np"><button class="btn sec" onclick="shareImg('#rc','receipt-${n}')">⬇ ${t('shimg')}</button><button class="btn" onclick="flow(${n},2)">${t('next')} ›</button></div>`;
+ if(s==1){exportShow('1/3 · '+t('recp'),recCanvas(o,c),'receipt-'+onum(n));$('#sh').insertAdjacentHTML('beforeend',`<button class="btn" onclick="flow(${n},2)">${t('next')} ›</button>`)}
  if(s==2)$('#sh').innerHTML=`<h3>2/3 · WhatsApp</h3><p class="mut">${E(decodeURIComponent(waurl(o,c,'n').split('text=')[1]))}</p><a class="btn" target="_blank" rel="noopener" href="${waurl(o,c,'n')}">${t('wsend')}</a><button class="btn" onclick="flow(${n},3)">${t('next')} ›</button>`;
- if(s==3)$('#sh').innerHTML=`<h3 class="np">3/3 · ${t('tslip')}</h3><div style="overflow:auto">${slipHTML(o,c)}</div><div class="np"><button class="btn sec" onclick="shareImg('#rc','slip-${n}')">⬇ ${t('shimg')}</button><button class="btn" onclick="mclose()">${t('done')}</button></div>`;
+ if(s==3){exportShow('3/3 · '+t('tslip'),slipCanvas(o,c),'slip-'+onum(n));$('#sh').insertAdjacentHTML('beforeend',`<button class="btn" onclick="mclose()">${t('done')}</button>`)}
  $('#md').classList.add('on')}
-function showSl(n,k){const o=ord(n),c=cust(o);$('#sh').innerHTML=`<div style="overflow:auto">${k=='r'?recHTML(o,c):slipHTML(o,c)}</div><div class="np"><button class="btn" onclick="shareImg('#rc','${k=='r'?'receipt':'slip'}-${n}')">⬇ ${t('shimg')}</button><button class="btn sec" onclick="ordView(${n})">${t('close')}</button></div>`}
+function showSl(n,k){const o=ord(n),c=cust(o);
+ exportShow('🧾 '+t(k=='r'?'recp':'tslip')+' — '+t('reprint'),k=='r'?recCanvas(o,c):slipCanvas(o,c),(k=='r'?'receipt':'slip')+'-'+onum(n));
+ $('#sh').insertAdjacentHTML('beforeend',`<button class="btn sec" onclick="ordView(${n})">${t('close')}</button>`);$('#md').classList.add('on')}
 /* ---- tracking ---- */
 const pst=o=>bal(o)<=0?'pdd':o.adv>0?'par':'unp';
 function trk(o,p){const k=p=='t'?'s1':'s2',cur=o[k]||0,h=[...o.h].reverse().find(x=>x.p==p),nm=p=='t'?t(o.g=='m'?'topm':'suit'):t(o.g=='m'?'botm':'bot');
@@ -334,23 +379,23 @@ function ur(n){const o=ord(n);o.ur=!o.ur;save();ref(n)}
 function sw(n,v){ord(n).w=v;save();fillT()}
 function addPay(n){const o=ord(n);ask(t('payq'),v=>{const a=+v;if(a>0){o.pay=(o.pay||[]).concat({d:today(),a});o.adv=o.pay.reduce((x,p)=>x+p.a,0);save();ref(n)}})}
 function ordView(n){const o=ord(n),c=cust(o),b=bal(o),rd=os(o)==4;VW=n;
- $('#sh').innerHTML=`<h2>#${n} ${sym(o.g)} ${E(c.n)} <button class="chip" style="float:right" onclick="ur(${n})">${o.ur?'★':'☆'}</button></h2><p class="mut">${E(c.p)} · ${E(c.a)}</p>
+ $('#sh').innerHTML=`<h2>#${onum(n)} ${sym(o.g)} ${E(c.n)} <button class="chip" style="float:right" onclick="ur(${n})">${o.ur?'★':'☆'}</button></h2><p class="mut">${E(c.p)} · ${E(c.a)}</p>
  <div class="g2"><div><div class="mut">${t('dl')}</div><b>${fd(o.dl)||'-'}</b></div><div><div class="mut">${t('bal')}</div><b>₹${b}</b> <span class="bd ${b<=0?'p':o.adv>0?'':'u'}">${t(pst(o))}</span></div></div>
  <p>${t('tot')} ₹${tot(o)} · ${t('adv')} ₹${o.adv} <button class="btn sm sec" onclick="addPay(${n})">＋ ${t('addp')}</button></p>${(o.pay||[]).map(p=>`<div class="mut">${fd(p.d)} — ₹${p.a}</div>`).join('')}
  ${hasT(o)?trk(o,'t'):''}${hasB(o)?trk(o,'b'):''}
  <h3>${t('orders')}</h3>${o.it.map(i=>`<div class="item"><div><b>${E(ln(i.su||'—'))}${i.bt?' + '+E(ln(i.bt)):''}${i.pn?' ('+E(ln(i.pn))+')':''}</b><div class="mut">${[i.ac.map(a=>ln(a)).join(', '),i.sl&&ln(i.sl),i.nk&&ln(i.nk)].filter(Boolean).map(E).join(' · ')}${(i.ab||[]).length?' | '+(i.ab||[]).map(a=>E(ln(a))).join(', '):''}</div></div><b>₹${i.pr}</b></div>`).join('')}
  <h3>${t('meas')}</h3>${D.ms.filter(d=>o.m[d.k]&&alw(d,o.g)).map(d=>`<div class="item"><span>${E(ln(lab(d,o.g)))}</span><b>${E(o.m[d.k])}</b></div>`).join('')}${o.nt?`<p>📝 ${E(o.nt)}</p>`:''}
  <div class="chips" style="margin-top:10px"><button class="chip" onclick="showSl(${n},'s')">🧾 ${t('tslip')}</button><button class="chip" onclick="showSl(${n},'r')">🧾 ${t('recp')}</button>${rd&&c.p?`<a class="chip on" target="_blank" rel="noopener" href="${waurl(o,c,'r')}">💬 ${t('wa_r')}</a>`:''}${b>0&&c.p?`<a class="chip" target="_blank" rel="noopener" href="${waurl(o,c,'b')}">💬 ${t('wa_b')}</a>`:''}</div><button class="btn sec" onclick="mclose()">${t('close')}</button>`;$('#md').classList.add('on')}
-function vTrack(){const td=today(),a=D.o.filter(o=>os(o)<5),F=[['all','tf_all'],['td','tf_td'],['late','tf_late'],['rd','fr'],['dn','fdl'],['im','fim']].map(x=>[x[0],t(x[1])]).concat(D.w.map((w,i)=>['w'+i,ln(w)]));
+function vTrack(){const td=today(),a=D.o.filter(o=>os(o)<5),F=[['all','tf_all'],['td','tf_td'],['late','tf_late'],['rd','fr'],['dn','fdl'],['im','fim']].map(x=>[x[0],t(x[1])]);
  $('#mn').innerHTML=`<div class="sg"><div class="sb"><b>${a.filter(o=>o.dl==td).length}</b>${t('tf_td')}</div><div class="sb"><b style="color:#c8323c">${a.filter(o=>o.dl&&o.dl<td).length}</b>${t('tf_late')}</div><div class="sb"><b>${a.filter(o=>o.ur).length}</b>${t('urg')}</div><div class="sb"><b>${a.filter(o=>os(o)==4).length}</b>${t('fr')}</div></div>
  <div class="card"><input id="q" placeholder="${t('sq')}" value="${E(TQ)}" oninput="TQ=this.value;fillT()"><div class="chips" style="margin-top:10px">${F.map(f=>`<button class="chip ${TF==f[0]?'on':''}" onclick="TF='${f[0]}';vTrack()">${E(f[1])}</button>`).join('')}</div></div><div id="tl"></div>`;fillT()}
 function fillT(){const td=today(),q=TQ.trim().toLowerCase();
- const l=D.o.filter(o=>{const c=cust(o),s=os(o);if(q&&!(c.n.toLowerCase().includes(q)||String(o.n)==q))return false;
-  if(TF=='td')return s<5&&o.dl==td;if(TF=='late')return s<5&&o.dl&&o.dl<td;if(TF=='rd')return s==4;if(TF=='dn')return s==5;if(TF=='im')return s<5&&o.ur;if(TF[0]=='w')return o.w==ln(D.w[+TF.slice(1)]||'');return true})
+ const l=D.o.filter(o=>{const c=cust(o),s=os(o);if(q&&!(c.n.toLowerCase().includes(q)||String(o.n)==q||onum(o.n).toLowerCase()==q))return false;
+  if(TF=='td')return s<5&&o.dl==td;if(TF=='late')return s<5&&o.dl&&o.dl<td;if(TF=='rd')return s==4;if(TF=='dn')return s==5;if(TF=='im')return s<5&&o.ur;return true})
   .sort((x,y)=>(os(x)==5)-(os(y)==5)||(!!y.ur-!!x.ur)||String(x.dl||'9').localeCompare(String(y.dl||'9')));
  $('#tl').innerHTML=l.length?l.map(o=>{const c=cust(o),b=bal(o),lt=os(o)<5&&o.dl&&o.dl<td;
-  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div onclick="ordView(${o.n})" style="cursor:pointer;flex:1"><b>${o.ur?'★ ':''}#${o.n} ${sym(o.g)} ${E(c.n)}</b><div class="mut"${lt?' style="color:#c8323c;font-weight:700"':''}>${t('dl')}: ${fd(o.dl)||'-'} · ${t('bal')}: ₹${b} <span class="bd ${b<=0?'p':o.adv>0?'':'u'}">${t(pst(o))}</span></div></div><button class="chip" onclick="ur(${o.n})">${o.ur?'★':'☆'}</button></div>
-  ${hasT(o)?trk(o,'t'):''}${hasB(o)?trk(o,'b'):''}<div class="chips" style="margin-top:8px">${os(o)==4&&c.p?`<a class="chip on" target="_blank" rel="noopener" href="${waurl(o,c,'r')}">💬 ${t('wa_r')}</a>`:''}${b>0&&c.p&&os(o)<5?`<a class="chip" target="_blank" rel="noopener" href="${waurl(o,c,'b')}">💬 ${t('wa_b')}</a>`:''}<button class="chip" onclick="showSl(${o.n},'s')">🧾 ${t('rcpt')}</button><select style="width:auto;padding:6px" onchange="sw(${o.n},this.value)"><option value="">👤 ${t('w')}</option>${D.w.map(w=>`<option ${o.w==ln(w)?'selected':''}>${E(ln(w))}</option>`).join('')}</select></div></div>`}).join(''):`<p class="mut">${t('nn')}</p>`}
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div onclick="ordView(${o.n})" style="cursor:pointer;flex:1"><b>${o.ur?'★ ':''}#${onum(o.n)} ${sym(o.g)} ${E(c.n)}</b><div class="mut"${lt?' style="color:#c8323c;font-weight:700"':''}>${t('dl')}: ${fd(o.dl)||'-'} · ${t('bal')}: ₹${b} <span class="bd ${b<=0?'p':o.adv>0?'':'u'}">${t(pst(o))}</span></div></div><button class="chip" onclick="ur(${o.n})">${o.ur?'★':'☆'}</button></div>
+  ${hasT(o)?trk(o,'t'):''}${hasB(o)?trk(o,'b'):''}<div class="chips" style="margin-top:8px">${os(o)==4&&c.p?`<a class="chip on" target="_blank" rel="noopener" href="${waurl(o,c,'r')}">💬 ${t('wa_r')}</a>`:''}${b>0&&c.p&&os(o)<5?`<a class="chip" target="_blank" rel="noopener" href="${waurl(o,c,'b')}">💬 ${t('wa_b')}</a>`:''}<button class="chip" onclick="showSl(${o.n},'s')">🧾 ${t('rcpt')}</button></div></div>`}).join(''):`<p class="mut">${t('nn')}</p>`}
 /* ---- reports + pending ---- */
 const mon=d=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)},ky=d=>RP=='d'?d:RP=='w'?mon(d):RP=='m'?d.slice(0,7):d.slice(0,4),pays=o=>o.pay||(o.adv?[{d:o.d,a:o.adv}]:[]);
 function bars(v,lb,c){const m=Math.max(...v,1),w=300/v.length;return `<svg viewBox="0 0 320 160" style="width:100%;color:var(--txt)">`+v.map((x,i)=>{const h=x/m*100,x0=10+i*w;return `<rect x="${x0+w*.15}" y="${125-h}" width="${w*.7}" height="${h}" fill="${c}" rx="2"/><text x="${x0+w/2}" y="${120-h}" font-size="10" text-anchor="middle" fill="currentColor">${x||''}</text><text x="${x0+w/2}" y="145" font-size="10" text-anchor="middle" fill="currentColor">${lb[i]}</text>`}).join('')+`<path d="M10 125H310" stroke="currentColor" opacity=".3"/></svg>`}
@@ -364,27 +409,27 @@ function vRep(){const N={d:7,w:6,m:6,y:3}[RP],ks=[],ls=[],now=new Date();
  <div class="card"><h2>${t('pendt')} (${pl.length})</h2>${pl.map(p=>`<div class="item"><div><b>${sym(p.c.g)} ${E(p.c.n)}</b><div class="mut">${E(p.c.p)}</div></div><div><b>₹${p.b}</b> ${p.c.p?`<a class="chip" target="_blank" rel="noopener" href="${waurl(p.o,p.c,'b')}">💬</a>`:''}</div></div>`).join('')||`<p class="mut">${t('nn')}</p>`}</div>`}
 /* ---- settings ---- */
 let SD=null,LSH=0;
-const sd=()=>{SD={shop:D.s.shop,own:D.s.own,ph:D.s.ph,ad:D.s.ad,em:D.s.em,tp:D.s.tp,L:D.s.L,stg:D.stg.map(x=>ln(x))}};
+const sd=()=>{SD={shop:D.s.shop,own:D.s.own,ph:D.s.ph,ad:D.s.ad,em:D.s.em,tp:D.s.tp,px:D.s.px||'',L:D.s.L,stg:D.stg.map(x=>ln(x))}};
 function saveLang(){D.s.L=SD.L;save();LSH=0;SD=null;toast('saved');render()}
-function saveProf(){Object.assign(D.s,{shop:SD.shop,own:SD.own,ph:SD.ph,ad:SD.ad,em:SD.em,tp:SD.tp});save();toast('saved');render()}
+function saveProf(){Object.assign(D.s,{shop:SD.shop,own:SD.own,ph:SD.ph,ad:SD.ad,em:SD.em,tp:SD.tp,px:(SD.px||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)});save();toast('saved');render()}
 function saveStg(){D.stg=D.stg.map((x,i)=>SD.stg[i]==ln(x)?x:(SD.stg[i]||x));save();SD=null;toast('saved');render()}
 function vSet(){if(!SD)sd();const p=(k,f,ty)=>`<label>${t(k)}</label><input ${ty||''} value="${E(SD[f])}" oninput="SD.${f}=this.value">`,gl=(SD.tp!='g'?['f']:[]).concat(SD.tp!='l'?['m']:[]);
  $('#mn').innerHTML=`<div class="card"><h2>🌐 ${t('lang')}</h2><p><b>${LN[D.s.L]}</b></p>${LSH?`<div class="chips">${LN.map((n,i)=>`<button class="chip ${i==SD.L?'on':''}" onclick="SD.L=${i};vSet()">${n}</button>`).join('')}</div><div class="g2"><button class="btn" onclick="saveLang()">✔ ${t('saveb')}</button><button class="btn sec" onclick="LSH=0;SD.L=D.s.L;vSet()">${t('cancel')}</button></div>`:`<button class="btn sec" onclick="LSH=1;vSet()">🌐 ${t('chlang')}</button>`}</div>
- <div class="card"><h2>🏪 ${t('prof')}</h2>${p('shop','shop')}${p('own','own')}${p('shopph','ph','inputmode="tel"')}${p('shopad','ad')}${p('em','em')}<label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${SD.tp==x[0]?'on':''}" onclick="SD.tp='${x[0]}';vSet()">${t(x[1])}</button>`).join('')}</div><button class="btn" onclick="saveProf()">✔ ${t('saveb')}</button><button class="btn sec" onclick="th()">🌓 ${t('theme')}</button>${ON&&U?`<button class="btn sec" onclick="CLOUD.out()">${t('sgn')}</button>`:''}</div>
- <div class="card"><h2>🧵 ${t('lists')}</h2>${gl.map(g=>['su','bt','ac','sl','nk'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')).join('')}${['pn','w'].map(l=>`<label>${t('l_'+l)}</label><div class="chips">${chips(l,()=>0,()=>'',1)}</div>`).join('')}</div>
+ <div class="card"><h2>🏪 ${t('prof')}</h2>${p('shop','shop')}${p('own','own')}${p('shopph','ph','inputmode="tel"')}${p('shopad','ad')}${p('em','em')}<label>${t('px')}</label><input value="${E(SD.px)}" maxlength="5" style="text-transform:uppercase" oninput="SD.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${SD.tp==x[0]?'on':''}" onclick="SD.tp='${x[0]}';vSet()">${t(x[1])}</button>`).join('')}</div><button class="btn" onclick="saveProf()">✔ ${t('saveb')}</button><button class="btn sec" onclick="th()">🌓 ${t('theme')}</button>${ON&&U?`<button class="btn sec" onclick="CLOUD.out()">${t('sgn')}</button>`:''}</div>
+ <div class="card"><h2>🧵 ${t('lists')}</h2>${gl.map(g=>['su','bt','ac','sl','nk'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')).join('')}<label>${t('l_pn')}</label><div class="chips">${chips('pn',()=>0,()=>'',1)}</div></div>
  <div class="card"><h2>📍 ${t('stgs')}</h2>${SD.stg.map((x,i)=>`<input style="margin:3px 0" value="${E(x)}" oninput="SD.stg[${i}]=this.value">`).join('')}<button class="btn" onclick="saveStg()">✔ ${t('saveb')}</button></div>
  <div class="card"><h2>💾 ${t('bk')}</h2><p class="mut">${t(ON?'cloudon':'locsave')}</p><div class="chips"><button class="chip" onclick="xp('c')">⬇ ${t('home')}</button><button class="chip" onclick="xp('o')">⬇ ${t('orders')}</button><button class="chip" onclick="xp('p')">⬇ ${t('pay1')}</button></div>
  <button class="btn" onclick="bk()">${t('copy')}</button><textarea id="bt" rows="3" style="margin-top:10px"></textarea><button class="btn sec" onclick="rs()">${t('rest')}</button></div>`}
 const csv=r=>r.map(x=>x.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
 function xp(k){const dl=(n,r)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(r)],{type:'text/csv'}));a.download=n;a.click()};
  if(k=='c')dl('customers.csv',[['No','Name','Phone','Address','Gender','Date'].concat(D.ms.map(d=>ln(d.n)))].concat(D.c.map(c=>[c.no,c.n,c.p,c.a,c.g,c.d].concat(D.ms.map(d=>(c.m||{})[d.k]||'')))));
- if(k=='o')dl('orders.csv',[['Order','Customer','Date','Delivery','Items','Total','Paid','Balance','Top stage','Bottom stage','Note']].concat(D.o.map(o=>[o.n,cust(o).n,o.d,o.dl,o.it.map(i=>ln(i.su)+(i.bt?'+'+ln(i.bt):'')).join('; '),tot(o),o.adv,bal(o),hasT(o)?sn(o.s1):'',hasB(o)?sn(o.s2):'',o.nt])));
- if(k=='p'){const r=[['Order','Customer','Date','Amount']];D.o.forEach(o=>pays(o).forEach(p=>r.push([o.n,cust(o).n,p.d,p.a])));dl('payments.csv',r)}}
+ if(k=='o')dl('orders.csv',[['Order','Customer','Date','Delivery','Items','Total','Paid','Balance','Top stage','Bottom stage','Note']].concat(D.o.map(o=>[onum(o.n),cust(o).n,o.d,o.dl,o.it.map(i=>ln(i.su)+(i.bt?'+'+ln(i.bt):'')).join('; '),tot(o),o.adv,bal(o),hasT(o)?sn(o.s1):'',hasB(o)?sn(o.s2):'',o.nt])));
+ if(k=='p'){const r=[['Order','Customer','Date','Amount']];D.o.forEach(o=>pays(o).forEach(p=>r.push([onum(o.n),cust(o).n,p.d,p.a])));dl('payments.csv',r)}}
 function th(){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dk?'light':'dark';D.s.th=r.dataset.theme;save()}
 function bk(){const s=JSON.stringify(D,strip);$('#bt').value=s;$('#bt').select();try{navigator.clipboard.writeText(s)}catch(_){}}
 function rs(){try{const d=JSON.parse($('#bt').value);if(d&&d.c&&d.o&&d.s){D=d;fix();save();render()}}catch(_){$('#bt').value=''}}
 /* ---- login + profile ---- */
-let OB={n:'',p:'',e:'',s:'',a:'',t:'l'};
+let OB={n:'',p:'',e:'',s:'',a:'',t:'l',px:''};
 const msg=s=>{const e=$('#le');if(e)e.textContent=s};
 const gl2=()=>CLOUD&&CLOUD.google().catch(e=>msg(e.code||e.message));
 function gl(){window.CLOUD?CLOUD.google().catch(e=>msg(e.code||e.message)):msg('…')}
@@ -395,12 +440,12 @@ function offc(){let u='';try{u=localStorage.getItem('md_last')}catch(_){}U={uid:
 function lock(){const e=$('#lk'),h=$('#sh3');let last='';try{last=localStorage.getItem('md_last')||''}catch(_){}
  const hd=`<div style="text-align:center">${mark(BR,72)}<div class="br" style="font-size:28px;color:var(--txt)">मेरा दर्ज़ी</div></div>`,lg=`<div class="chips" style="justify-content:center;margin:12px 0">${LN.map((n,i)=>`<button class="chip ${i==L()?'on':''}" onclick="D.s.L=${i};lsave();lock()">${n}</button>`).join('')}</div>`;
  if(ON&&!U){e.classList.add('on');h.innerHTML=hd+lg+`<button class="btn" onclick="gl()">G &nbsp;${t('gl')}</button><label>${t('em')}</label><input id="le1" type="email"><label>${t('pw')}</label><input id="le2" type="password"><div class="g2"><button class="btn" onclick="lem(0)">${t('enter')}</button><button class="btn sec" onclick="lem(1)">${t('cra')}</button></div><details style="margin-top:12px"><summary class="mut">${t('phn')}</summary><input id="lp1" inputmode="tel" placeholder="+91…"><button class="btn sec" onclick="phs()">${t('sotp')}</button><input id="lp2" inputmode="numeric" placeholder="OTP"><button class="btn sec" onclick="phc()">${t('cotp')}</button></details><p id="le" style="color:#c8323c"></p>${last?`<button class="btn sec" onclick="offc()">${t('coff')}</button>`:''}`;return}
- if(!D.s.setup){e.classList.add('on');if(U&&!OB.e)OB.e=U.email||'';if(U&&!OB.p)OB.p=U.phone||'';
-  const f=(k,key,ty)=>`<label>${t(k)}</label><input ${ty||''} value="${E(OB[key])}" oninput="OB.${key}=this.value">`;
-  h.innerHTML=hd+lg+`<h2>${t('ob')}</h2>${f('own','n')}${f('phone','p','inputmode="tel"')}${f('em','e','type="email"')}${f('shop','s')}${f('shopad','a')}<label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${OB.t==x[0]?'on':''}" onclick="OB.t='${x[0]}';lock()">${t(x[1])}</button>`).join('')}</div><p id="le" style="color:#c8323c"></p><button class="btn" onclick="obgo()">${t('saveb')}</button>`;return}
- e.classList.remove('on')}
+ if(!D.s.setup){e.classList.add('on');if(U&&!OB.e)OB.e=U.email||'';if(U&&!OB.p)OB.p=U.phone||'';if(!OB.px)OB.px=suggestPx(OB.s,OB.n);
+  const f=(k,key,ty)=>`<label>${t(k)}</label><input ${ty||''} value="${E(OB[key])}" oninput="OB.${key}=this.value${key=='s'?";if(!OB._pxm)OB.px=suggestPx(OB.s,OB.n)":''}">`;
+  h.innerHTML=hd+lg+`<h2>${t('ob')}</h2>${f('own','n')}${f('phone','p','inputmode="tel"')}${f('em','e','type="email"')}${f('shop','s')}${f('shopad','a')}<label>${t('px')}</label><input value="${E(OB.px)}" maxlength="5" style="text-transform:uppercase" oninput="OB._pxm=1;OB.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${OB.t==x[0]?'on':''}" onclick="OB.t='${x[0]}';lock()">${t(x[1])}</button>`).join('')}</div><p id="le" style="color:#c8323c"></p><button class="btn" onclick="obgo()">${t('saveb')}</button>`;return}
+ tab='track';e.classList.remove('on')}
 function obgo(){if(!OB.n.trim()||OB.p.replace(/\D/g,'').length<10){msg(t('fill'));return}
- Object.assign(D.s,{own:OB.n.trim(),ph:OB.p.trim(),em:OB.e.trim(),shop:OB.s.trim(),ad:OB.a.trim(),tp:OB.t,setup:1});save();$('#lk').classList.remove('on');render()}
+ Object.assign(D.s,{own:OB.n.trim(),ph:OB.p.trim(),em:OB.e.trim(),shop:OB.s.trim(),ad:OB.a.trim(),tp:OB.t,px:(OB.px||suggestPx(OB.s,OB.n)).trim(),setup:1});save();tab='track';$('#lk').classList.remove('on');render()}
 /* ---- start ---- */
 $('#hl').innerHTML=mark(BR,44);$('#sl').innerHTML=mark(BR,200);
 try{render();lock()}catch(e){console.error(e)}
