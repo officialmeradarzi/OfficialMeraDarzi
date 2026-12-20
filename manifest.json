@@ -4,9 +4,10 @@
   "display": "standalone",
   "name": "Mera Darzi",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/officialmeradarzi/",
   "short_name": "Mera Darzi",
-  "start_url": "/index.html",
+  "start_url": "/officialmeradarzi/",
   "theme_color": "#ffffff",
-  "id": "Mera Darzi"
+  "id": "officialmeradarzi",
+  "description": "A tailor app"
 }
