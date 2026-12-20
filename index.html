@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<link rel="manifest" href="manifest.json">
-<script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-</script>
 <meta charset="utf-8">
 <title>Mera Darzi</title>
 <meta name="claude:search" content="Mera Darzi is a tailor shop app for ladies and gents tailors. It stores customer measurements, takes orders with several suits per order, lets the tailor add custom stitching types and accessories, makes a slip with the shop name, tracks stitching and sends WhatsApp reminders. It supports Hindi, English, Punjabi and Hinglish and looks like a stitched maroon and gold tailor's bill book with the thread, needle, scissors and tape measure logo.">
@@ -86,6 +82,7 @@ nav button.on{color:var(--tape);font-weight:700;box-shadow:inset 0 3px var(--tap
 .st2{border:2px solid #000;border-radius:8px;padding:3px 8px;margin:5px 0;font-size:19px}.st2 .m2{font-size:14px}.st2 .ac{font-size:15px;font-weight:700}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin:6px 0}.mg div{display:flex;justify-content:space-between;border-bottom:1px dotted #000;font-size:15px}.mg b{font-size:20px}
 .cut{border-top:3px dotted #000!important;text-align:left!important;margin:14px 0 16px!important}.cut span{margin-left:16px;font-size:22px!important}
+.pwwrap{position:relative}.pwwrap input{padding-right:40px}.pweye{position:absolute;right:4px;top:4px;bottom:4px;width:34px;border:0;background:none;font-size:17px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -157,6 +154,36 @@ cuthere:'यहाँ से काटें|cut here|ਇੱਥੋਂ ਕੱਟ�
 phbad:'मोबाइल नंबर 10 अंकों का होना चाहिए|Mobile number must be exactly 10 digits|ਮੋਬਾਈਲ ਨੰਬਰ 10 ਅੰਕਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ|Mobile number 10 digit ka hona chahiye',
 back:'पीछे|Back|ਪਿੱਛੇ|Peeche',unsaved:'बिना सेव किए बदलाव हैं। छोड़ें?|You have unsaved changes. Discard them?|ਬਿਨਾਂ ਸੇਵ ਕੀਤੇ ਬਦਲਾਅ ਹਨ। ਛੱਡੀਏ?|Bina save kiye badlav hain. Chhodein?',
 prevbal:'पिछला बाकी|Previous balance|ਪਿਛਲਾ ਬਾਕੀ|Pichla baaki',grand:'कुल देय|Grand total due|ਕੁੱਲ ਦੇਣਯੋਗ|Kul deya',receive:'पैसे मिले|Receive|ਪੈਸੇ ਮਿਲੇ|Paise mile',
+dob:'जन्म तारीख|Date of birth|ਜਨਮ ਤਾਰੀਖ|Janam tareekh',
+byEmail:'ईमेल से|By email|ਈਮੇਲ ਨਾਲ|Email se',byMobile:'मोबाइल से|By mobile|ਮੋਬਾਈਲ ਨਾਲ|Mobile se',
+cpw:'पासवर्ड दोबारा लिखें|Confirm password|ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਲਿਖੋ|Password dobara likho',
+haveacc:'पहले से खाता है? लॉगिन करें|Already have an account? Login|ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ? ਲੌਗਇਨ ਕਰੋ|Pehle se khata hai? Login karo',
+newhere:'नए हैं? रजिस्टर करें|New here? Register|ਨਵੇਂ ਹੋ? ਰਜਿਸਟਰ ਕਰੋ|Naye hain? Register karo',
+fpw:'पासवर्ड भूल गए?|Forgot password?|ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?|Password bhool gaye?',
+bademail:'सही ईमेल लिखें|Enter a valid email|ਸਹੀ ਈਮੇਲ ਲਿਖੋ|Sahi email likho',
+weakpw:'पासवर्ड कम से कम 8 अक्षर का हो|Password must be at least 8 characters|ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ ਦਾ ਹੋਵੇ|Password kam se kam 8 akshar ka ho',
+nomatch:'दोनों पासवर्ड एक जैसे नहीं हैं|Passwords do not match|ਦੋਵੇਂ ਪਾਸਵਰਡ ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ ਹਨ|Dono password same nahi hain',
+ealready:'यह नंबर/ईमेल पहले से रजिस्टर है|This number/email is already registered|ਇਹ ਨੰਬਰ/ਈਮੇਲ ਪਹਿਲਾਂ ਤੋਂ ਰਜਿਸਟਰ ਹੈ|Yeh number/email pehle se register hai',
+wrongpw:'गलत पासवर्ड या खाता नहीं मिला|Wrong password, or no such account|ਗਲਤ ਪਾਸਵਰਡ ਜਾਂ ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ|Galat password ya khata nahi mila',
+toomany:'बहुत बार गलत कोशिश हुई, थोड़ी देर बाद फिर कोशिश करें|Too many attempts, try again later|ਬਹੁਤ ਵਾਰ ਗਲਤ ਕੋਸ਼ਿਸ਼ ਹੋਈ, ਥੋੜੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ|Bahut baar galat koshish hui, thodi der baad phir koshish karo',
+autherr:'कुछ गलत हुआ, फिर कोशिश करें|Something went wrong, try again|ਕੁਝ ਗਲਤ ਹੋਇਆ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ|Kuch galat hua, phir koshish karo',
+resetsent:'रीसेट लिंक ईमेल पर भेज दिया गया|Reset link sent to your email|ਰੀਸੈੱਟ ਲਿੰਕ ਈਮੇਲ ਤੇ ਭੇਜ ਦਿੱਤਾ ਗਿਆ|Reset link email par bhej diya gaya',
+account:'खाता|Account|ਖਾਤਾ|Khata',signedas:'लॉगिन है|Signed in as|ਲੌਗਇਨ ਹੈ|Login hai',
+recov:'रिकवरी|Recovery|ਰਿਕਵਰੀ|Recovery',linked:'Google से जुड़ा है|Linked to Google|Google ਨਾਲ ਜੁੜਿਆ ਹੈ|Google se juda hai',
+notlinked:'जुड़ा नहीं है|Not linked|ਜੁੜਿਆ ਨਹੀਂ ਹੈ|Juda nahi hai',linkg:'Google जोड़ें|Link Google|Google ਜੋੜੋ|Google jodo',
+chpw:'पासवर्ड बदलें|Change password|ਪਾਸਵਰਡ ਬਦਲੋ|Password badlo',curpw:'मौजूदा पासवर्ड|Current password|ਮੌਜੂਦਾ ਪਾਸਵਰਡ|Maujooda password',
+newpw:'नया पासवर्ड|New password|ਨਵਾਂ ਪਾਸਵਰਡ|Naya password',update:'अपडेट करें|Update|ਅੱਪਡੇਟ ਕਰੋ|Update karo',
+setpwinfo:'आपका Google से लॉगिन है। यहाँ एक पासवर्ड बना लें ताकि नंबर/ईमेल से भी लॉगिन हो सके।|You signed in with Google. Set a password here so you can also log in with your number or email.|ਤੁਸੀਂ Google ਨਾਲ ਲੌਗਇਨ ਕੀਤਾ ਹੈ। ਇੱਥੇ ਪਾਸਵਰਡ ਬਣਾਓ ਤਾਂ ਜੋ ਨੰਬਰ/ਈਮੇਲ ਨਾਲ ਵੀ ਲੌਗਇਨ ਹੋ ਸਕੇ।|Aap Google se login hain. Yahan password banao taaki number/email se bhi login ho sake.',
+setpw:'पासवर्ड बनाएँ|Set password|ਪਾਸਵਰਡ ਬਣਾਓ|Password banao',
+logout:'लॉगआउट|Logout|ਲੌਗਆਉਟ|Logout',logoutq:'क्या आप लॉगआउट करना चाहते हैं?|Do you want to log out?|ਕੀ ਤੁਸੀਂ ਲੌਗਆਉਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?|Kya aap logout karna chahte hain?',
+bkexplain:'आपका डेटा पहले से क्लाउड में सेव है। बैकअप आपकी अपनी एक्स्ट्रा कॉपी है।|Your data is already saved in the cloud. A backup is your own extra copy.|ਤੁਹਾਡਾ ਡੇਟਾ ਪਹਿਲਾਂ ਤੋਂ ਕਲਾਊਡ ਵਿੱਚ ਸੇਵ ਹੈ। ਬੈਕਅੱਪ ਤੁਹਾਡੀ ਆਪਣੀ ਵਾਧੂ ਕਾਪੀ ਹੈ।|Aapka data pehle se cloud me save hai. Backup aapki apni extra copy hai.',
+lastbk:'पिछला बैकअप|Last backup|ਪਿਛਲਾ ਬੈਕਅੱਪ|Pichla backup',bkstale:'7 दिन से बैकअप नहीं लिया|No backup in 7 days|7 ਦਿਨ ਤੋਂ ਬੈਕਅੱਪ ਨਹੀਂ ਲਿਆ|7 din se backup nahi liya',
+never:'कभी नहीं|Never|ਕਦੇ ਨਹੀਂ|Kabhi nahi',fullbk:'पूरा बैकअप फ़ाइल डाउनलोड करें|Download full backup file|ਪੂਰਾ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ|Pura backup file download karo',
+pasteh:'यहाँ बैकअप टेक्स्ट पेस्ट करें|Paste backup text here|ਇੱਥੇ ਬੈਕਅੱਪ ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ|Yahan backup text paste karo',
+cust2:'ग्राहक|customers|ਗਾਹਕ|customers',restoreq:'वापस लाएँ?|Restore this?|ਵਾਪਸ ਲਿਆਈਏ?|Wapas laayein?',
+useb:'बाकी में डालें|Use as balance|ਬਾਕੀ ਵਿੱਚ ਪਾਓ|Baaki me daalo',
+delo:'ऑर्डर हटाएँ|Delete order|ਆਰਡਰ ਹਟਾਓ|Order hatao',delq:'क्या इस ऑर्डर को हटाना है? यह वापस नहीं आएगा।|Delete this order? This cannot be undone.|ਕੀ ਇਸ ਆਰਡਰ ਨੂੰ ਹਟਾਉਣਾ ਹੈ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਆਵੇਗਾ।|Kya is order ko hatana hai? Yeh wapas nahi aayega.',
+nocp:'यह फ़ोन/ब्राउज़र कॉन्टैक्ट्स से नंबर लेने को सपोर्ट नहीं करता, नंबर खुद लिखें|This phone/browser can\'t pick from contacts, please type the number|ਇਹ ਫ਼ੋਨ/ਬ੍ਰਾਊਜ਼ਰ ਕਾਂਟੈਕਟਸ ਤੋਂ ਨੰਬਰ ਲੈਣ ਨੂੰ ਸਪੋਰਟ ਨਹੀਂ ਕਰਦਾ, ਨੰਬਰ ਖੁਦ ਲਿਖੋ|Yeh phone/browser contacts se number lene ko support nahi karta, number khud likho',
 recp:'ग्राहक रसीद|Customer receipt',tslip:'दर्ज़ी पर्ची|Tailor slip',shimg:'फोटो शेयर / डाउनलोड|Share / download image',wsend:'WhatsApp खोलें|Open WhatsApp',done:'पूरा|Done',pay1:'पेमेंट|Payments',
 cloudon:'क्लाउड सिंक चालू है।|Cloud sync is on.',locsave:'डेटा सिर्फ इस फ़ोन में है (Firebase सेट नहीं)।|Data is on this phone only (Firebase not set up).',
 chlang:'भाषा बदलें|Change language|ਭਾਸ਼ਾ ਬਦਲੋ|Language badlo',scopen:'कैमरा QR पर रखें|Point camera at QR|ਕੈਮਰਾ QR ਤੇ ਰੱਖੋ|Camera QR par rakho',scerr:'स्कैनर लोड नहीं हुआ, नीचे नंबर डालें|Scanner failed to load, type the number below|ਸਕੈਨਰ ਲੋਡ ਨਹੀਂ ਹੋਇਆ, ਹੇਠਾਂ ਨੰਬਰ ਪਾਓ|Scanner load nahi hua, neeche number daalo',scnocam:'कैमरा नहीं मिला, नीचे नंबर डालें|Camera not available, type the number below|ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ, ਹੇਠਾਂ ਨੰਬਰ ਪਾਓ|Camera nahi mila, neeche number daalo',ortyp:'या ऑर्डर नं. टाइप करें|Or type order no.|ਜਾਂ ਆਰਡਰ ਨੰ. ਟਾਈਪ ਕਰੋ|Ya order no. type karo',reprint:'दोबारा प्रिंट|Reprint|ਦੁਬਾਰਾ ਪ੍ਰਿੰਟ|Dobara print',acct:'एक्सेसरीज़ (ऊपर)|Accessories (top)|ਐਕਸੈਸਰੀਜ਼ (ਉੱਪਰ)|Accessories (top)',accb:'एक्सेसरीज़ (नीचे)|Accessories (bottom)|ਐਕਸੈਸਰੀਜ਼ (ਥੱਲੇ)|Accessories (bottom)',
@@ -207,7 +234,7 @@ if(!ON)loadD(KEY());
 function ask(title,cb,val){$('#sh2').innerHTML=`<h2>${title}</h2><input id="ai" value="${E(val||'')}"><button class="btn" id="ao">${t('ok')}</button><button class="btn sec" onclick="$('#md2').classList.remove('on')">${t('cancel')}</button>`;$('#md2').classList.add('on');$('#ai').focus();$('#ao').onclick=()=>{const v=$('#ai').value.trim();$('#md2').classList.remove('on');if(v)cb(v)}}
 function cf(msg,cb){$('#sh2').innerHTML=`<h2>${msg}</h2><button class="btn" id="yo">${t('yes')}</button><button class="btn sec" onclick="$('#md2').classList.remove('on')">${t('no')}</button>`;$('#md2').classList.add('on');$('#yo').onclick=()=>{$('#md2').classList.remove('on');cb()}}
 function mclose(){$('#md').classList.remove('on');VW=0}
-const FG={len:'<path d="M30 14V88"/>',shoulder:'<path d="M13 21Q30 14 47 21"/>',chest:'<ellipse cx="30" cy="31" rx="15" ry="3"/>',waist:'<ellipse cx="30" cy="43" rx="11" ry="2.5"/>',hip:'<ellipse cx="30" cy="54" rx="14" ry="3"/>',sleeve:'<path d="M48 21L53 55"/>',mohri:'<ellipse cx="52" cy="55" rx="4" ry="1.5"/>',chak:'<path d="M30 56V74"/>',salwar:'<path d="M24 48V88"/>',poncha:'<ellipse cx="25" cy="86" rx="5" ry="1.5"/>',thigh:'<ellipse cx="25" cy="62" rx="6" ry="2"/>',knee:'<ellipse cx="25" cy="74" rx="5" ry="2"/>',gf:'<ellipse cx="30" cy="17" rx="6" ry="2.5"/>'};
+const FG={len:'<path d="M30 14V88"/>',shoulder:'<path d="M13 21Q30 14 47 21"/>',chest:'<ellipse cx="30" cy="31" rx="15" ry="3"/>',waist:'<ellipse cx="30" cy="43" rx="11" ry="2.5"/>',hip:'<ellipse cx="30" cy="54" rx="14" ry="3"/>',sleeve:'<path d="M48 21L53 55"/>',mohri:'<ellipse cx="52" cy="55" rx="4" ry="1.5"/>',chak:'<path d="M44 50V74"/>',salwar:'<path d="M24 48V88"/>',poncha:'<ellipse cx="25" cy="86" rx="5" ry="1.5"/>',thigh:'<ellipse cx="25" cy="62" rx="6" ry="2"/>',knee:'<ellipse cx="25" cy="74" rx="5" ry="2"/>',gf:'<ellipse cx="30" cy="17" rx="6" ry="2.5"/>'};
 Object.assign(FG,{plen:FG.salwar,paj:FG.salwar,pl:FG.salwar,gb:FG.gf,collar:FG.gf,fd:FG.gf,bd:FG.gf,bl:FG.len,bc:FG.chest,bw:FG.waist,pw:FG.waist,bs:FG.shoulder,armhole:FG.shoulder,bsl:FG.sleeve,bicep:FG.sleeve,dp:FG.chest});
 const fig=k=>`<svg class="fg" viewBox="0 0 60 92"><g fill="#c9bfa8" opacity=".75"><circle cx="30" cy="8" r="6"/><path d="M14 20Q30 14 46 20L53 56L45 57L40 44V90H31L30 62L29 90H20V44L15 57L7 56Z"/></g><g fill="none" stroke-width="2.6" stroke-linecap="round" class="hg">${FG[k]||''}</g></svg>`;
 /* ---- gender-aware measurements ---- */
@@ -255,10 +282,15 @@ function dlv(){const td=today(),tm=iso(new Date(Date.now()+864e5)),a=D.o.filter(
 function vHome(){const c=D.c.find(x=>x.id==editId)||{m:{}};WG=gOf(c);W={...c.m};SHW=new Set();RE.pm=0;
  const gc=D.s.tp=='b'?`<label>${t('gend')}</label><div class="chips" id="gc">${[['f','fem'],['m','mal']].map(x=>`<button class="chip ${WG==x[0]?'on':''}" onclick="setG('${x[0]}')">${sym(x[0])} ${t(x[1])}</button>`).join('')}</div>`:'';
  $('#mn').innerHTML=dlv()+`<div class="card"><h2>${t(editId?'editc':'addc')} ${D.s.tp!='b'?sym(WG):''}</h2>
- <label>${t('name')}</label><input id="cn" value="${E(c.n||'')}"><label>${t('phone')}</label><input id="cp" inputmode="numeric" maxlength="10" value="${E(c.p||'')}" oninput="this.value=cleanPhone(this.value).slice(0,10)"><p id="cpe" class="mut" style="color:#c8323c;display:none"></p><label>${t('addr')}</label><input id="ca" value="${E(c.a||'')}"><label>${t('mdate')}</label><input id="cd" type="date" value="${c.d||today()}">${gc}
+ <label>${t('name')}</label><input id="cn" value="${E(c.n||'')}"><label>${t('phone')}</label><div class="g2" style="grid-template-columns:1fr auto;align-items:end"><input id="cp" inputmode="numeric" maxlength="10" value="${E(c.p||'')}" oninput="this.value=cleanPhone(this.value).slice(0,10)"><button type="button" class="btn sm sec" onclick="pickContact()">📇</button></div><p id="cpe" class="mut" style="color:#c8323c;display:none"></p><label>${t('addr')}</label><input id="ca" value="${E(c.a||'')}"><label>${t('mdate')}</label><input id="cd" type="date" value="${c.d||today()}">${gc}
  <label style="margin-top:14px">${t('meas')}</label><div id="mr">${mrows(0)}</div><button class="btn" onclick="saveC()">${t('saveb')}</button></div>
  <div class="card"><h2>${t('home')} (${D.c.length})</h2><input id="q" placeholder="${t('search')}" oninput="fillC()"><div id="cl"></div></div>`;fillC()}
 function setG(g){CG=g;WG=g;SHW=new Set();document.querySelectorAll('#gc .chip').forEach((b,i)=>b.classList.toggle('on',['f','m'][i]==g));RE.pm=0;RE()}
+async function pickContact(){if(!(navigator.contacts&&navigator.contacts.select)){toast('nocp');return}
+ try{const [c]=await navigator.contacts.select(['name','tel'],{multiple:false});if(!c)return;
+  if(c.tel&&c.tel[0])$('#cp').value=cleanPhone(c.tel[0]).slice(0,10);
+  if(c.name&&c.name[0]&&!$('#cn').value.trim())$('#cn').value=c.name[0];
+ }catch(_){}}
 function saveC(){const n=$('#cn').value.trim();if(!n){$('#cn').focus();return}if(!WG){toast('pickg');return}
  const rawp=$('#cp').value.trim(),ph=cleanPhone(rawp);
  if(rawp&&!validPhone(rawp)){const e=$('#cpe');e.style.display='block';e.textContent=t('phbad');$('#cp').focus();return}
@@ -312,10 +344,11 @@ function mk(){const it=OD.it.filter(i=>i.su||i.bt).map(i=>({...i,pr:+i.pr||0}));
  const a=+OD.adv||0,o={n:++D.s.bn,cid:OD.cid,g:OD.g,d:today(),dl:OD.dl,it,m:{...OD.m},adv:a,s1:0,s2:0,h:[],pay:a?[{d:today(),a}]:[],nt:OD.nt||'',ur:0,w:''};
  D.o.push(o);save();OD=null;tab='track';render();flow(o.n,1);toast('oc')}
 /* calculator */
-function calc(){CE=String(OD.it.reduce((a,i)=>a+(+i.pr||0),0));$('#sh2').innerHTML=`<h2>🧮 ${t('calc')}</h2><input id="cd2" readonly value="${CE}" style="font-size:24px;text-align:right"><div class="kp" style="margin-top:10px">${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','⌫','='].map(k=>`<button onclick="kp('${k}')">${k=='/'?'÷':k=='*'?'×':k}</button>`).join('')}</div><button class="btn" onclick="kuse()">${t('usea')}</button><button class="btn sec" onclick="$('#md2').classList.remove('on')">${t('close')}</button>`;$('#md2').classList.add('on')}
+function calc(){CE=String(OD.it.reduce((a,i)=>a+(+i.pr||0),0));$('#sh2').innerHTML=`<h2>🧮 ${t('calc')}</h2><input id="cd2" readonly value="${CE}" style="font-size:24px;text-align:right"><div class="kp" style="margin-top:10px">${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','⌫','='].map(k=>`<button onclick="kp('${k}')">${k=='/'?'÷':k=='*'?'×':k}</button>`).join('')}</div><div class="g2" style="margin-top:10px"><button class="btn sec" onclick="kuse()">${t('usea')}</button><button class="btn" onclick="kuseBal()">${t('useb')}</button></div><button class="btn sec" onclick="$('#md2').classList.remove('on')">${t('close')}</button>`;$('#md2').classList.add('on')}
 function kp(k){if(k=='C')CE='';else if(k=='⌫')CE=CE.slice(0,-1);else if(k=='=')CE=String(ev(CE));else CE+=k;$('#cd2').value=CE}
 function ev(s){const k=s.match(/\d*\.?\d+|[+\-*\/]/g)||[],a=[+k[0]];if(isNaN(a[0]))return '';for(let i=1;i<k.length;i+=2){const n=+k[i+1];if(isNaN(n))return '';if(k[i]=='*')a[a.length-1]*=n;else if(k[i]=='/')a[a.length-1]/=n;else a.push(k[i]=='-'?-n:n)}const r=a.reduce((x,y)=>x+y,0);return isFinite(r)?Math.round(r*100)/100:''}
 function kuse(){const v=ev(CE);if(v!==''){OD.adv=String(v);$('#md2').classList.remove('on');vStep2()}}
+function kuseBal(){const v=ev(CE);if(v!==''){const tt=OD.it.reduce((a,i)=>a+(+i.pr||0),0);OD.adv=String(Math.max(0,tt-v));$('#md2').classList.remove('on');vStep2()}}
 /* ---- WhatsApp ---- */
 const WM={n:['नमस्ते {n}, आपका ऑर्डर नं. {o} मिल गया: {p}। डिलीवरी: {d}। कुल ₹{t}, जमा ₹{a}, बाकी ₹{b}। धन्यवाद। - {s}','Hello {n}, we have received your order no. {o}: {p}. Delivery: {d}. Total ₹{t}, paid ₹{a}, balance ₹{b}. Thank you. - {s}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {n}, ਤੁਹਾਡਾ ਆਰਡਰ ਨੰ. {o} ਮਿਲ ਗਿਆ: {p}। ਡਿਲੀਵਰੀ: {d}। ਕੁੱਲ ₹{t}, ਜਮ੍ਹਾ ₹{a}, ਬਾਕੀ ₹{b}। ਧੰਨਵਾਦ। - {s}','Namaste {n}, aapka order no. {o} mil gaya: {p}. Delivery: {d}. Total ₹{t}, jama ₹{a}, baaki ₹{b}. Dhanyavaad. - {s}'],
 r:['नमस्ते {n}, आपका ऑर्डर नं. {o} तैयार है। कृपया ले जाएँ।{x} - {s}','Hello {n}, your order no. {o} is ready. Please collect it.{x} - {s}','ਸਤ ਸ੍ਰੀ ਅਕਾਲ {n}, ਤੁਹਾਡਾ ਆਰਡਰ ਨੰ. {o} ਤਿਆਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਲੈ ਜਾਓ।{x} - {s}','Namaste {n}, aapka order no. {o} taiyar hai. Kripya le jaiye.{x} - {s}'],
@@ -396,6 +429,7 @@ function stp(n,p){const o=ord(n),k=p=='t'?'s1':'s2';if((o[k]||0)>=5)return;const
  if(o[k]==4&&bal(o)>0)cf(t('cfd').replace('{b}',bal(o)),go2);else go2()}
 function und(n,p){const o=ord(n),k=p=='t'?'s1':'s2',i=o.h.map(x=>x.p).lastIndexOf(p);if(i<0)return;o.h.splice(i,1);o[k]=Math.max(0,(o[k]||0)-1);save();ref(n)}
 function ur(n){const o=ord(n);o.ur=!o.ur;save();ref(n)}
+function delOrder(n){cf(t('delq'),()=>{const i=D.o.findIndex(x=>x.n==n);if(i>=0)D.o.splice(i,1);save();mclose();if(tab=='track')vTrack();else if(tab=='rep')vRep();toast('saved')})}
 function sw(n,v){ord(n).w=v;save();fillT()}
 function addPay(n){const o=ord(n);ask(t('payq'),v=>{const a=+v;if(a>0){o.pay=(o.pay||[]).concat({d:today(),a});o.adv=o.pay.reduce((x,p)=>x+p.a,0);save();ref(n)}})}
 function payCust(cid){ask(t('payq'),v=>{let amt=+v;if(!(amt>0))return;const ords=D.o.filter(o=>o.cid==cid&&bal(o)>0).sort((a,b)=>a.n-b.n);for(const o of ords){if(amt<=0)break;const take=Math.min(bal(o),amt);o.pay=(o.pay||[]).concat({d:today(),a:take});o.adv=(o.adv||0)+take;amt-=take}save();toast('saved');vRep()})}
@@ -406,7 +440,7 @@ function ordView(n){const o=ord(n),c=cust(o),b=bal(o),rd=os(o)==4;VW=n;
  ${hasT(o)?trk(o,'t'):''}${hasB(o)?trk(o,'b'):''}
  <h3>${t('orders')}</h3>${o.it.map(i=>`<div class="item"><div><b>${E(ln(i.su||'—'))}${i.bt?' + '+E(ln(i.bt)):''}${i.pn?' ('+E(ln(i.pn))+')':''}</b><div class="mut">${[i.ac.map(a=>ln(a)).join(', '),i.sl&&ln(i.sl),i.nk&&ln(i.nk)].filter(Boolean).map(E).join(' · ')}${(i.ab||[]).length?' | '+(i.ab||[]).map(a=>E(ln(a))).join(', '):''}</div></div><b>₹${i.pr}</b></div>`).join('')}
  <h3>${t('meas')}</h3>${D.ms.filter(d=>o.m[d.k]&&alw(d,o.g)).map(d=>`<div class="item"><span>${E(ln(lab(d,o.g)))}</span><b>${E(o.m[d.k])}</b></div>`).join('')}${o.nt?`<p>📝 ${E(o.nt)}</p>`:''}
- <div class="chips" style="margin-top:10px"><button class="chip" onclick="showSl(${n},'s')">🧾 ${t('tslip')}</button><button class="chip" onclick="showSl(${n},'r')">🧾 ${t('recp')}</button>${rd&&c.p?`<a class="chip on" target="_blank" rel="noopener" href="${waurl(o,c,'r')}">💬 ${t('wa_r')}</a>`:''}${b>0&&c.p?`<a class="chip" target="_blank" rel="noopener" href="${waurl(o,c,'b')}">💬 ${t('wa_b')}</a>`:''}</div><button class="btn sec" onclick="mclose()">${t('close')}</button>`;$('#md').classList.add('on')}
+ <div class="chips" style="margin-top:10px"><button class="chip" onclick="showSl(${n},'s')">🧾 ${t('tslip')}</button><button class="chip" onclick="showSl(${n},'r')">🧾 ${t('recp')}</button>${rd&&c.p?`<a class="chip on" target="_blank" rel="noopener" href="${waurl(o,c,'r')}">💬 ${t('wa_r')}</a>`:''}${b>0&&c.p?`<a class="chip" target="_blank" rel="noopener" href="${waurl(o,c,'b')}">💬 ${t('wa_b')}</a>`:''}</div><div class="g2" style="margin-top:10px"><button class="btn sec" onclick="mclose()">${t('close')}</button><button class="btn sec" style="color:#c8323c" onclick="delOrder(${n})">🗑 ${t('delo')}</button></div>`;$('#md').classList.add('on')}
 function vTrack(){const td=today(),a=D.o.filter(o=>os(o)<5),F=[['all','tf_all'],['td','tf_td'],['late','tf_late'],['rd','fr'],['dn','fdl'],['im','fim']].map(x=>[x[0],t(x[1])]);
  $('#mn').innerHTML=`<div class="sg"><div class="sb"><b>${a.filter(o=>o.dl==td).length}</b>${t('tf_td')}</div><div class="sb"><b style="color:#c8323c">${a.filter(o=>o.dl&&o.dl<td).length}</b>${t('tf_late')}</div><div class="sb"><b>${a.filter(o=>o.ur).length}</b>${t('urg')}</div><div class="sb"><b>${a.filter(o=>os(o)==4).length}</b>${t('fr')}</div></div>
  <div class="card"><input id="q" placeholder="${t('sq')}" value="${E(TQ)}" oninput="TQ=this.value;fillT()"><div class="chips" style="margin-top:10px">${F.map(f=>`<button class="chip ${TF==f[0]?'on':''}" onclick="TF='${f[0]}';vTrack()">${E(f[1])}</button>`).join('')}</div></div><div id="tl"></div>`;fillT()}
@@ -441,28 +475,68 @@ function backSet(force){if(!force&&dirtySet()){cf(t('unsaved'),()=>{SET=null;SD=
 function saveLang(){D.s.L=SD.L;save();sd();toast('saved');vSet()}
 function saveProf(){if(SD.ph&&!validPhone(SD.ph)){const e=$('#phe');e.style.display='block';e.textContent=t('phbad');return}Object.assign(D.s,{shop:SD.shop,own:SD.own,ph:cleanPhone(SD.ph),ad:SD.ad,em:SD.em,tp:SD.tp,px:(SD.px||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)});save();sd();toast('saved');vSet()}
 function saveStg(){D.stg=D.stg.map((x,i)=>SD.stg[i]&&SD.stg[i]!==ln(x)?trio(SD.stg[i]):x);save();sd();toast('saved');vSet()}
-const SETMENU=[['lang','🌐'],['shop','🏪'],['suit','🧵'],['stage','📍'],['bk','💾']];
-function vSet(){if(!SET){$('#mn').innerHTML=`<div class="card">${SETMENU.map(x=>`<div class="item" onclick="openSet('${x[0]}')" style="cursor:pointer"><b>${x[1]} ${t(x[0]=='shop'?'prof':x[0]=='suit'?'lists':x[0]=='stage'?'stgs':x[0])}</b><span class="mut">›</span></div>`).join('')}</div>`;return}
+const SETMENU=[['lang','🌐'],['shop','🏪'],['suit','🧵'],['stage','📍'],['acct','🔐'],['bk','💾']];
+function vSet(){if(!SET){$('#mn').innerHTML=`<div class="card">${SETMENU.map(x=>`<div class="item" onclick="openSet('${x[0]}')" style="cursor:pointer"><b>${x[1]} ${t(x[0]=='shop'?'prof':x[0]=='suit'?'lists':x[0]=='stage'?'stgs':x[0]=='acct'?'account':x[0])}</b><span class="mut">›</span></div>`).join('')}</div>`;return}
  const back=`<button class="chip" onclick="backSet()">← ${t('back')}</button>`;
  if(SET=='lang'){$('#mn').innerHTML=`<div class="card">${back}<h2>🌐 ${t('lang')}</h2><div class="chips">${LN.map((n,i)=>`<button class="chip ${i==SD.L?'on':''}" onclick="SD.L=${i};vSet()">${n}</button>`).join('')}</div><button class="btn" onclick="saveLang()">✔ ${t('saveb')}</button></div>`;return}
  if(SET=='shop'){const p=(k,f,ty)=>`<label>${t(k)}</label><input ${ty||''} value="${E(SD[f])}" oninput="SD.${f}=${f=='ph'?'cleanPhone(this.value).slice(0,10)':'this.value'};this.value=SD.${f}">`;
-  $('#mn').innerHTML=`<div class="card">${back}<h2>🏪 ${t('prof')}</h2>${p('shop','shop')}${p('own','own')}${p('shopph','ph','inputmode="numeric" maxlength="10"')}<p id="phe" class="mut" style="color:#c8323c;display:none"></p>${p('shopad','ad')}${p('em','em')}<label>${t('px')}</label><input value="${E(SD.px)}" maxlength="5" style="text-transform:uppercase" oninput="SD.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${SD.tp==x[0]?'on':''}" onclick="SD.tp='${x[0]}';vSet()">${t(x[1])}</button>`).join('')}</div><button class="btn" onclick="saveProf()">✔ ${t('saveb')}</button><button class="btn sec" onclick="th()">🌓 ${t('theme')}</button>${ON&&U?`<button class="btn sec" onclick="CLOUD.out()">${t('sgn')}</button>`:''}</div>`;return}
+  $('#mn').innerHTML=`<div class="card">${back}<h2>🏪 ${t('prof')}</h2>${p('shop','shop')}${p('own','own')}${p('shopph','ph','inputmode="numeric" maxlength="10"')}<p id="phe" class="mut" style="color:#c8323c;display:none"></p>${p('shopad','ad')}${p('em','em')}<label>${t('px')}</label><input value="${E(SD.px)}" maxlength="5" style="text-transform:uppercase" oninput="SD.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${SD.tp==x[0]?'on':''}" onclick="SD.tp='${x[0]}';vSet()">${t(x[1])}</button>`).join('')}</div><button class="btn" onclick="saveProf()">✔ ${t('saveb')}</button><button class="btn sec" onclick="th()">🌓 ${t('theme')}</button></div>`;return}
  if(SET=='suit'){const gl=(D.s.tp!='g'?['f']:[]).concat(D.s.tp!='l'?['m']:[]);
   $('#mn').innerHTML=`<div class="card">${back}<h2>🧵 ${t('lists')}</h2>${gl.map(g=>['su','bt'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')
   +`<label>${sym(g)} ${t('acct')}</label><div class="chips">${chips('ac_'+g+'_t',()=>0,()=>'',1)}</div>`
   +`<label>${sym(g)} ${t('accb')}</label><div class="chips">${chips('ac_'+g+'_b',()=>0,()=>'',1)}</div>`
   +['sl','nk'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')).join('')}<label>${t('l_pn')}</label><div class="chips">${chips('pn',()=>0,()=>'',1)}</div></div>`;return}
  if(SET=='stage'){$('#mn').innerHTML=`<div class="card">${back}<h2>📍 ${t('stgs')}</h2>${SD.stg.map((x,i)=>`<input style="margin:3px 0" value="${E(x)}" oninput="SD.stg[${i}]=this.value">`).join('')}<button class="btn" onclick="saveStg()">✔ ${t('saveb')}</button></div>`;return}
- if(SET=='bk'){$('#mn').innerHTML=`<div class="card">${back}<h2>💾 ${t('bk')}</h2><p class="mut">${t(ON?'cloudon':'locsave')}</p><div class="chips"><button class="chip" onclick="xp('c')">⬇ ${t('home')}</button><button class="chip" onclick="xp('o')">⬇ ${t('orders')}</button><button class="chip" onclick="xp('p')">⬇ ${t('pay1')}</button></div>
- <button class="btn" onclick="bk()">${t('copy')}</button><textarea id="bt" rows="3" style="margin-top:10px"></textarea><button class="btn sec" onclick="rs()">${t('rest')}</button></div>`;return}}
+ if(SET=='acct'){const linked=!!(U&&U.providers&&U.providers.includes('google.com')),hasPw=!!(U&&U.providers&&U.providers.includes('password'));
+  const idShown=U&&U.email&&!U.email.endsWith('@phone.meradarzi.invalid')?U.email:(D.s.ph?D.s.ph:(U&&U.email)||'');
+  $('#mn').innerHTML=`<div class="card">${back}<h2>🔐 ${t('account')}</h2>
+  <p>${t('signedas')}: <b>${E(idShown)}</b></p>
+  <p>${t('recov')}: ${linked?`<b style="color:var(--ok)">${t('linked')}</b>`:`<b style="color:#c8323c">${t('notlinked')}</b> <button class="btn sm sec" onclick="linkG()">${t('linkg')}</button>`}</p>
+  <hr style="opacity:.3;margin:10px 0">
+  <h3>${t('chpw')}</h3>
+  ${hasPw?`<label>${t('curpw')}</label><div class="pwwrap"><input id="cp1" type="password"></div><label>${t('newpw')}</label><div class="pwwrap"><input id="cp2" type="password"></div><label>${t('cpw')}</label><div class="pwwrap"><input id="cp3" type="password"></div><button class="btn" onclick="chPw()">${t('update')}</button>`
+   :`<p class="mut">${t('setpwinfo')}</p><label>${t('newpw')}</label><div class="pwwrap"><input id="cp2" type="password"></div><label>${t('cpw')}</label><div class="pwwrap"><input id="cp3" type="password"></div><button class="btn" onclick="setPw()">${t('setpw')}</button>`}
+  <p id="ae" style="color:#c8323c"></p>
+  <hr style="opacity:.3;margin:14px 0">
+  <button class="btn sec" onclick="doLogout()">🚪 ${t('logout')}</button></div>`;return}
+ if(SET=='bk'){const lastTxt=D.s.lastBk?fd(iso(new Date(D.s.lastBk))):t('never'),stale=!D.s.lastBk||(Date.now()-D.s.lastBk)>7*86400000;
+  $('#mn').innerHTML=`<div class="card">${back}<h2>💾 ${t('bk')}</h2>
+  <p class="mut">${t('bkexplain')}</p>
+  <p>${t(ON?'cloudon':'locsave')}</p>
+  <p>${t('lastbk')}: <b>${lastTxt}</b>${stale?` <span style="color:#c8323c">⚠ ${t('bkstale')}</span>`:''}</p>
+  <button class="btn" onclick="fullBk()">⬇ ${t('fullbk')}</button>
+  <div class="chips" style="margin-top:10px"><button class="chip" onclick="xp('c')">⬇ ${t('home')}</button><button class="chip" onclick="xp('o')">⬇ ${t('orders')}</button><button class="chip" onclick="xp('p')">⬇ ${t('pay1')}</button></div>
+  <button class="btn sec" style="margin-top:14px" onclick="bk()">${t('copy')}</button><textarea id="bt" rows="3" style="margin-top:10px" placeholder="${t('pasteh')}"></textarea>
+  <label style="margin-top:8px">${t('fullbk')}</label><input type="file" id="rf" accept="application/json" onchange="rfPick(this)">
+  <button class="btn sec" style="margin-top:8px" onclick="rs()">${t('rest')}</button></div>`;return}}
 const csv=r=>r.map(x=>x.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
 function xp(k){const dl=(n,r)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(r)],{type:'text/csv'}));a.download=n;a.click()};
- if(k=='c')dl('customers.csv',[['No','Name','Phone','Address','Gender','Date'].concat(D.ms.map(d=>ln(d.n)))].concat(D.c.map(c=>[c.no,c.n,c.p,c.a,c.g,c.d].concat(D.ms.map(d=>(c.m||{})[d.k]||'')))));
- if(k=='o')dl('orders.csv',[['Order','Customer','Date','Delivery','Items','Total','Paid','Balance','Top stage','Bottom stage','Note']].concat(D.o.map(o=>[onum(o.n),cust(o).n,o.d,o.dl,o.it.map(i=>ln(i.su)+(i.bt?'+'+ln(i.bt):'')).join('; '),tot(o),o.adv,bal(o),hasT(o)?sn(o.s1):'',hasB(o)?sn(o.s2):'',o.nt])));
- if(k=='p'){const r=[['Order','Customer','Date','Amount']];D.o.forEach(o=>pays(o).forEach(p=>r.push([onum(o.n),cust(o).n,p.d,p.a])));dl('payments.csv',r)}}
+ if(k=='c')dl('customers-'+today()+'.csv',[['No','Name','Phone','Address','Gender','Date'].concat(D.ms.map(d=>ln(d.n)))].concat(D.c.map(c=>[c.no,c.n,c.p,c.a,c.g,c.d].concat(D.ms.map(d=>(c.m||{})[d.k]||'')))));
+ if(k=='o')dl('orders-'+today()+'.csv',[['Order','Customer','Date','Delivery','Items','Total','Paid','Balance','Top stage','Bottom stage','Note']].concat(D.o.map(o=>[onum(o.n),cust(o).n,o.d,o.dl,o.it.map(i=>ln(i.su)+(i.bt?'+'+ln(i.bt):'')).join('; '),tot(o),o.adv,bal(o),hasT(o)?sn(o.s1):'',hasB(o)?sn(o.s2):'',o.nt])));
+ if(k=='p'){const r=[['Order','Customer','Date','Amount']];D.o.forEach(o=>pays(o).forEach(p=>r.push([onum(o.n),cust(o).n,p.d,p.a])));dl('payments-'+today()+'.csv',r)}}
 function th(){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dk?'light':'dark';D.s.th=r.dataset.theme;save()}
-function bk(){const s=JSON.stringify(D,strip);$('#bt').value=s;$('#bt').select();try{navigator.clipboard.writeText(s)}catch(_){}}
-function rs(){try{const d=JSON.parse($('#bt').value);if(d&&d.c&&d.o&&d.s){D=d;fix();save();render()}}catch(_){$('#bt').value=''}}
+function fullBk(){const s=JSON.stringify(D,strip);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'application/json'}));a.download='mera-darzi-backup-'+today()+'.json';a.click();D.s.lastBk=Date.now();save()}
+function bk(){const s=JSON.stringify(D,strip);$('#bt').value=s;$('#bt').select();try{navigator.clipboard.writeText(s)}catch(_){}D.s.lastBk=Date.now();save()}
+let RFILE=null;
+function rfPick(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{RFILE=r.result};r.readAsText(f)}
+function rs(){const raw=RFILE||$('#bt').value;RFILE=null;
+ let d;try{d=JSON.parse(raw)}catch(_){$('#bt').value='';toast('err');return}
+ if(!d||!Array.isArray(d.c)||!Array.isArray(d.o)||!d.s){toast('err');return}
+ const payCount=d.o.reduce((a,o)=>a+((o.pay||[]).length),0);
+ cf(`${d.c.length} ${t('cust2')}, ${d.o.length} ${t('orders')}, ${payCount} ${t('pay1')} — ${t('restoreq')}`,()=>{mergeRestore(d);toast('saved');vSet()});
+}
+function mergeRestore(d){
+ d.c.forEach(ic=>{const ex=D.c.find(x=>x.id==ic.id);if(!ex)D.c.push(ic);else if((ic.u||0)>(ex.u||0))Object.assign(ex,ic)});
+ d.o.forEach(io=>{const ex=D.o.find(x=>x.n==io.n);
+  if(!ex){D.o.push(io);return}
+  const keepPay=ex.pay||[];if((io.u||0)>(ex.u||0))Object.assign(ex,io);ex.pay=keepPay;
+  const seen=new Set((ex.pay||[]).map(p=>p.d+'|'+p.a));
+  (io.pay||[]).forEach(p=>{const k=p.d+'|'+p.a;if(!seen.has(k)){ex.pay=(ex.pay||[]).concat(p);seen.add(k)}});
+  ex.adv=(ex.pay||[]).reduce((a,p)=>a+p.a,0);
+ });
+ D.s.cn=Math.max(D.s.cn,(d.s&&d.s.cn)||0);D.s.bn=Math.max(D.s.bn,(d.s&&d.s.bn)||0);
+ fix();save();render();
+}
 /* ---- login + profile ---- */
 let OB={n:'',p:'',e:'',s:'',a:'',t:'l',px:'',dob:''};
 const msg=s=>{const e=$('#le');if(e)e.textContent=s};
@@ -487,6 +561,18 @@ function authGo(){
 }
 function fpw(){const id=($('#ai1').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)){msg(t('bademail'));return}
  window.CLOUD?CLOUD.reset(id).then(()=>msg(t('resetsent'))).catch(e=>msg(authErr(e))):msg('…')}
+function linkG(){if(!window.CLOUD)return;CLOUD.linkGoogle().then(()=>{toast('saved');vSet()}).catch(e=>{const a=$('#ae');if(a)a.textContent=authErr(e)})}
+function chPw(){const cur=$('#cp1').value||'',n1=$('#cp2').value||'',n2=$('#cp3').value||'';if(n1.length<8){$('#ae').textContent=t('weakpw');return}if(n1!==n2){$('#ae').textContent=t('nomatch');return}
+ if(!window.CLOUD)return;CLOUD.changePw(cur,n1).then(()=>{toast('saved');vSet()}).catch(e=>$('#ae').textContent=authErr(e))}
+function setPw(){const n1=$('#cp2').value||'',n2=$('#cp3').value||'';if(n1.length<8){$('#ae').textContent=t('weakpw');return}if(n1!==n2){$('#ae').textContent=t('nomatch');return}
+ if(!window.CLOUD)return;CLOUD.setPw(n1).then(()=>{toast('saved');vSet()}).catch(e=>$('#ae').textContent=authErr(e))}
+function doLogout(){cf(t('logoutq'),()=>{
+ UN.forEach(f=>f());UN=[];
+ try{localStorage.removeItem('md_last')}catch(_){}
+ D=DEF();U=null;tab='track';SET=null;SD=null;
+ if(window.CLOUD)CLOUD.out();
+ render();lock();
+})}
 function offc(){let u='';try{u=localStorage.getItem('md_last')}catch(_){}U={uid:u};loadD(KEY());lock();render()}
 function lock(){const e=$('#lk'),h=$('#sh3');let last='';try{last=localStorage.getItem('md_last')||''}catch(_){}
  const hd=`<div style="text-align:center">${mark(BR,72)}<div class="br" style="font-size:28px;color:var(--txt)">मेरा दर्ज़ी</div></div>`,lg=`<div class="chips" style="justify-content:center;margin:12px 0">${LN.map((n,i)=>`<button class="chip ${i==L()?'on':''}" onclick="D.s.L=${i};lsave();lock()">${n}</button>`).join('')}</div>`;
@@ -516,18 +602,21 @@ setTimeout(()=>$('#sp').classList.add('h'),3200);
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,RecaptchaVerifier,signInWithPhoneNumber}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,linkWithPopup,linkWithCredential,EmailAuthProvider,reauthenticateWithCredential,updatePassword,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const c=window.MD_FIREBASE;
 if(c&&c.apiKey&&!/^PASTE/.test(c.apiKey)){
  const app=initializeApp(c),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  window.CLOUD={google:()=>signInWithPopup(auth,new GoogleAuthProvider()),
   email:(e,p,mk)=>mk?createUserWithEmailAndPassword(auth,e,p):signInWithEmailAndPassword(auth,e,p),
-  phone:async n=>{window._rv=window._rv||new RecaptchaVerifier(auth,'rcb',{size:'invisible'});window._cr=await signInWithPhoneNumber(auth,n,window._rv)},
-  code:x=>window._cr.confirm(x),out:()=>signOut(auth),
+  out:()=>signOut(auth),
+  linkGoogle:()=>linkWithPopup(auth.currentUser,new GoogleAuthProvider()),
+  changePw:async(cur,next)=>{const cred=EmailAuthProvider.credential(auth.currentUser.email,cur);await reauthenticateWithCredential(auth.currentUser,cred);await updatePassword(auth.currentUser,next)},
+  setPw:async(next)=>{await linkWithCredential(auth.currentUser,EmailAuthProvider.credential(auth.currentUser.email,next))},
+  reset:e=>sendPasswordResetEmail(auth,e),
   set:(p,id,o)=>setDoc(doc(db,'users',auth.currentUser.uid,p,String(id)),o),
   listen:(p,cb)=>onSnapshot(collection(db,'users',auth.currentUser.uid,p),s=>{const r=[];s.docChanges().forEach(ch=>{if(ch.type!='removed'&&!ch.doc.metadata.hasPendingWrites)r.push(ch.doc.data())});if(r.length)cb(r)})};
- onAuthStateChanged(auth,u=>window.onAuth(u?{uid:u.uid,email:u.email,phone:u.phoneNumber,name:u.displayName}:null));
+ onAuthStateChanged(auth,u=>window.onAuth(u?{uid:u.uid,email:u.email,phone:u.phoneNumber,name:u.displayName,providers:u.providerData.map(p=>p.providerId)}:null));
 }
 </script>
 </body>
