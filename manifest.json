@@ -6,8 +6,7 @@
   "orientation": "any",
   "scope": "/",
   "short_name": "Mera Darzi",
-  "start_url": "/.index.html",
+  "start_url": "/index.html",
   "theme_color": "#ffffff",
-  "id": "Mera Darzi",
-  "description": "A Tailor App"
+  "id": "Mera Darzi"
 }
