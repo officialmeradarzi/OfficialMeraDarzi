@@ -1,26 +1,16 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/OfficialMeraDarzi/",
   "name": "Mera Darzi",
-  "orientation": "any",
-  "scope": "/officialmeradarzi/",
   "short_name": "Mera Darzi",
-  "start_url": "/officialmeradarzi/",
+  "description": "A tailor app",
+  "start_url": "/OfficialMeraDarzi/",
+  "scope": "/OfficialMeraDarzi/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "id": "officialmeradarzi",
-  "description": "A tailor app"
-  ,
-"icons": [
-  {
-    "src": "./icon-192.png",
-    "sizes": "192x192",
-    "type": "image/png"
-  },
-  {
-    "src": "./icon-512.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }
-]
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
 }
