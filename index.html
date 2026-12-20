@@ -107,9 +107,9 @@ const ACF=['लेस|Lace|ਲੇਸ|Lace','पाइपिंग|Piping|ਪਾ�
 const SUM=['कुर्ता|Kurta|ਕੁਰਤਾ|Kurta','शर्ट|Shirt|ਸ਼ਰਟ|Shirt','शेरवानी|Sherwani|ਸ਼ੇਰਵਾਨੀ|Sherwani','वेस्टकोट|Waistcoat|ਵੇਸਟਕੋਟ|Waistcoat','ब्लेज़र / कोट|Blazer / coat|ਬਲੇਜ਼ਰ / ਕੋਟ|Blazer / coat','जोधपुरी सूट|Jodhpuri suit|ਜੋਧਪੁਰੀ ਸੂਟ|Jodhpuri suit','पठानी सूट|Pathani suit|ਪਠਾਨੀ ਸੂਟ|Pathani suit','नेहरू जैकेट|Nehru jacket|ਨਹਿਰੂ ਜੈਕਟ|Nehru jacket','बंदगला|Bandhgala|ਬੰਦਗਲਾ|Bandhgala'];
 const BTM=['पजामा|Pajama|ਪਜਾਮਾ|Pajama','पैंट|Pant|ਪੈਂਟ|Pant','चूड़ीदार|Churidar|ਚੂੜੀਦਾਰ|Churidar','धोती|Dhoti|ਧੋਤੀ|Dhoti','पठानी सलवार|Pathani salwar|ਪਠਾਨੀ ਸਲਵਾਰ|Pathani salwar','ट्राउज़र|Trouser|ਟਰਾਊਜ਼ਰ|Trouser'];
 const ACM=['बटन|Buttons|ਬਟਨ|Buttons','छाती जेब|Chest pocket|ਛਾਤੀ ਜੇਬ|Chest pocket','साइड जेब|Side pocket|ਸਾਈਡ ਜੇਬ|Side pocket','पाइपिंग|Piping|ਪਾਈਪਿੰਗ|Piping','लाइनिंग|Lining|ਲਾਈਨਿੰਗ|Lining','शोल्डर पैड|Shoulder pad|ਸ਼ੋਲਡਰ ਪੈਡ|Shoulder pad','ज़िप|Zip|ਜ਼ਿਪ|Zip','कढ़ाई|Embroidery|ਕਢਾਈ|Embroidery'];
-const DEF=()=>({s:{shop:'',own:'',ph:'',ad:'',em:'',L:0,bn:0,cn:0,pro:1,tp:'',setup:0},c:[],o:[],ms:MS.map(x=>({...x})),w:[],pn:['1.5"','2"','2.5"','3"','3.5"','4"'],
+const DEF=()=>({s:{shop:'',own:'',ph:'',ad:'',em:'',dob:'',L:0,bn:0,cn:0,pro:1,tp:'',setup:0,lastBk:0},c:[],o:[],ms:MS.map(x=>({...x})),w:[],pn:['1.5"','2"','2.5"','3"','3.5"','4"'],
 stg:['ऑर्डर मिला|Order placed|ਆਰਡਰ ਮਿਲਿਆ|Order mila','कटाई|Cutting|ਕਟਾਈ|Katai','सिलाई|Stitching|ਸਿਲਾਈ|Silai','फिनिशिंग|Finishing|ਫਿਨਿਸ਼ਿੰਗ|Finishing','तैयार|Ready|ਤਿਆਰ|Taiyar','डिलीवर|Delivered|ਡਿਲੀਵਰ|Delivered'],
-su_f:[...SUF],bt_f:[...BTF],ac_f:[...ACF],su_m:[...SUM],bt_m:[...BTM],ac_m:[...ACM],
+su_f:[...SUF],bt_f:[...BTF],ac_f_t:[...ACF],ac_f_b:ACF.filter(x=>!['Gala design','Latkan','Size designer'].includes(x.split('|')[1])).concat(['लाइनिंग|Lining|ਲਾਈਨਿੰਗ|Lining']),su_m:[...SUM],bt_m:[...BTM],ac_m_t:[...ACM],ac_m_b:ACM.filter(x=>!['Chest pocket','Shoulder pad'].includes(x.split('|')[1])),
 sl_f:['आधी|Half|ਅੱਧੀ|Half','पूरी|Full|ਪੂਰੀ|Full','बिना बाजू|No sleeve|ਬਿਨਾਂ ਬਾਂਹ|No sleeve','कैप|Cap|ਕੈਪ|Cap'],sl_m:['आधी|Half|ਅੱਧੀ|Half','पूरी|Full|ਪੂਰੀ|Full'],
 nk_f:['U-Neck','V-Neck','Boat neck','Basket','Wide square','Halter','Collar','Round','Deep U','5 corner','Sweetheart'].map(T),nk_m:['Spread collar','Button-down','Band (Mandarin)','Nehru collar','Round neck','V-neck'].map(T)});
 let D=DEF();
@@ -152,6 +152,7 @@ px:'ऑर्डर प्रीफ़िक्स|Order prefix|ਆਰਡਰ ਪ
 cuthere:'यहाँ से काटें|cut here|ਇੱਥੋਂ ਕੱਟੋ|yahan se kaato',longpress:'फोटो दबाकर रखें और सेव करें, या नीचे डाउनलोड/शेयर करें|Press and hold the image to save it, or use Download / Share below|ਫੋਟੋ ਦਬਾ ਕੇ ਰੱਖੋ ਤੇ ਸੇਵ ਕਰੋ, ਜਾਂ ਹੇਠਾਂ Download/Share ਵਰਤੋ|Photo daba ke rakho aur save karo, ya neeche Download/Share use karo',download:'डाउनलोड|Download|ਡਾਊਨਲੋਡ|Download',shareb:'शेयर|Share|ਸ਼ੇਅਰ|Share',
 phbad:'मोबाइल नंबर 10 अंकों का होना चाहिए|Mobile number must be exactly 10 digits|ਮੋਬਾਈਲ ਨੰਬਰ 10 ਅੰਕਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ|Mobile number 10 digit ka hona chahiye',
 back:'पीछे|Back|ਪਿੱਛੇ|Peeche',unsaved:'बिना सेव किए बदलाव हैं। छोड़ें?|You have unsaved changes. Discard them?|ਬਿਨਾਂ ਸੇਵ ਕੀਤੇ ਬਦਲਾਅ ਹਨ। ਛੱਡੀਏ?|Bina save kiye badlav hain. Chhodein?',
+prevbal:'पिछला बाकी|Previous balance|ਪਿਛਲਾ ਬਾਕੀ|Pichla baaki',grand:'कुल देय|Grand total due|ਕੁੱਲ ਦੇਣਯੋਗ|Kul deya',receive:'पैसे मिले|Receive|ਪੈਸੇ ਮਿਲੇ|Paise mile',
 recp:'ग्राहक रसीद|Customer receipt',tslip:'दर्ज़ी पर्ची|Tailor slip',shimg:'फोटो शेयर / डाउनलोड|Share / download image',wsend:'WhatsApp खोलें|Open WhatsApp',done:'पूरा|Done',pay1:'पेमेंट|Payments',
 cloudon:'क्लाउड सिंक चालू है।|Cloud sync is on.',locsave:'डेटा सिर्फ इस फ़ोन में है (Firebase सेट नहीं)।|Data is on this phone only (Firebase not set up).',
 chlang:'भाषा बदलें|Change language|ਭਾਸ਼ਾ ਬਦਲੋ|Language badlo',scopen:'कैमरा QR पर रखें|Point camera at QR|ਕੈਮਰਾ QR ਤੇ ਰੱਖੋ|Camera QR par rakho',scerr:'स्कैनर लोड नहीं हुआ, नीचे नंबर डालें|Scanner failed to load, type the number below|ਸਕੈਨਰ ਲੋਡ ਨਹੀਂ ਹੋਇਆ, ਹੇਠਾਂ ਨੰਬਰ ਪਾਓ|Scanner load nahi hua, neeche number daalo',scnocam:'कैमरा नहीं मिला, नीचे नंबर डालें|Camera not available, type the number below|ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ, ਹੇਠਾਂ ਨੰਬਰ ਪਾਓ|Camera nahi mila, neeche number daalo',ortyp:'या ऑर्डर नं. टाइप करें|Or type order no.|ਜਾਂ ਆਰਡਰ ਨੰ. ਟਾਈਪ ਕਰੋ|Ya order no. type karo',reprint:'दोबारा प्रिंट|Reprint|ਦੁਬਾਰਾ ਪ੍ਰਿੰਟ|Dobara print',acct:'एक्सेसरीज़ (ऊपर)|Accessories (top)|ਐਕਸੈਸਰੀਜ਼ (ਉੱਪਰ)|Accessories (top)',accb:'एक्सेसरीज़ (नीचे)|Accessories (bottom)|ਐਕਸੈਸਰੀਜ਼ (ਥੱਲੇ)|Accessories (bottom)',
@@ -166,6 +167,7 @@ const CFG=window.MD_FIREBASE,ON=!!(CFG&&CFG.apiKey&&!/^PASTE/.test(CFG.apiKey));
 const KEY=()=>'md3_'+(U?U.uid:'local'),trio=T;
 const cust=o=>D.c.find(x=>x.id==o.cid)||{n:'?',p:'',a:'',m:{},g:'f',no:'-'},ord=n=>D.o.find(x=>x.n==n);
 const tot=o=>o.it.reduce((a,i)=>a+i.pr,0),bal=o=>tot(o)-o.adv,sym=g=>g=='m'?'♂':'♀';
+const custBal=(cid,excl)=>D.o.filter(o=>o.cid==cid&&o.n!==excl).reduce((a,o)=>a+Math.max(0,bal(o)),0);
 const onum=n=>(D.s.px?D.s.px+'-':'')+n;
 function cleanPhone(v){v=String(v||'').replace(/[\s-]/g,'');if(v.startsWith('+91'))v=v.slice(3);else if(v.startsWith('0091'))v=v.slice(4);v=v.replace(/\D/g,'');if(v.length==12&&v.startsWith('91'))v=v.slice(2);else if(v.length==11&&v.startsWith('0'))v=v.slice(1);return v}
 const validPhone=v=>/^\d{10}$/.test(cleanPhone(v));
@@ -177,7 +179,11 @@ const gOf=c=>D.s.tp=='g'?'m':D.s.tp=='l'?'f':(c&&c.g)||CG;
 /* ---- storage + cloud sync ---- */
 const SY={},sj=r=>JSON.stringify(r,(k,v)=>k=='u'?undefined:v),strip=(k,v)=>k=='ph1'||k=='ph2'?undefined:v;
 const cfgO=()=>{const {c,o,...r}=D;return r};
-function fix(){const d=DEF();for(const k in d)if(D[k]===undefined)D[k]=d[k];for(const k in d.s)if(D.s[k]===undefined)D.s[k]=d.s[k];MS.forEach(m=>{if(!D.ms.some(x=>x.k==m.k))D.ms.push({...m})})}
+function fix(){
+ if(D.ac_m&&!D.ac_m_t){D.ac_m_t=[...D.ac_m];D.ac_m_b=D.ac_m.filter(x=>!['Chest pocket','Shoulder pad'].includes(String(x).split('|')[1]))}
+ if(D.ac_f&&!D.ac_f_t){D.ac_f_t=[...D.ac_f];D.ac_f_b=D.ac_f.filter(x=>!['Gala design','Latkan','Size designer'].includes(String(x).split('|')[1]))}
+ if(D.ac_f_b&&!D.ac_f_b.some(x=>String(x).split('|')[1]==='Lining'))D.ac_f_b.push('लाइनिंग|Lining|ਲਾਈਨਿੰਗ|Lining');
+ const d=DEF();for(const k in d)if(D[k]===undefined)D[k]=d[k];for(const k in d.s)if(D.s[k]===undefined)D.s[k]=d.s[k];MS.forEach(m=>{if(!D.ms.some(x=>x.k==m.k))D.ms.push({...m})})}
 function prime(){for(const k in SY)delete SY[k];D.c.forEach(c=>SY['customers'+c.id]=sj(c));D.o.forEach(o=>SY['orders'+o.n]=sj(o));SY.cfg=sj(cfgO())}
 function loadD(k){try{const r=localStorage.getItem(k);D=r?JSON.parse(r):DEF()}catch(_){D=DEF()}fix();prime()}
 const lsave=()=>{try{localStorage.setItem(KEY(),JSON.stringify(D,strip))}catch(_){}};
@@ -285,16 +291,18 @@ function vStep2(){const c=D.c.find(x=>x.id==OD.cid),g=OD.g,K=l=>l+'_'+g,tt=OD.it
  <label>${t(g=='m'?'topm':'suit')}</label><div class="chips"><button class="chip ${it.su?'':'on'}" onclick="OD.it[${i}].su='';vStep2()">${t('none')}</button>${chips(K('su'),s=>it.su==s,j=>`OD.it[${i}].su=D.${K('su')}[${j}];vStep2()`,EM)}</div>
  <label style="margin-top:12px">${t(g=='m'?'botm':'bot')}</label><div class="chips"><button class="chip ${it.bt?'':'on'}" onclick="OD.it[${i}].bt='';vStep2()">${t('none')}</button>${chips(K('bt'),s=>it.bt==s,j=>`OD.it[${i}].bt=D.${K('bt')}[${j}];vStep2()`,EM)}</div>
 
- ${it.su?`<label style="margin-top:12px">${t('sl')}</label>${sel(i,'sl','sl',it)}<label style="margin-top:12px">${t(g=='m'?'nkm':'nk')}</label>${sel(i,'nk','nk',it)}<label style="margin-top:12px">${t('acct')}</label><div class="chips">${chips(K('ac'),s=>it.ac.includes(s),j=>`tg(${i},${j},'ac')`,EM)}</div>`:''}
- ${it.bt?`<label style="margin-top:12px">${t('pn')}</label><div class="chips">${chips('pn',s=>it.pn==s,j=>`OD.it[${i}].pn=OD.it[${i}].pn==D.pn[${j}]?'':D.pn[${j}];vStep2()`,EM)}</div><label style="margin-top:12px">${t('accb')}</label><div class="chips">${chips(K('ac'),s=>(it.ab||[]).includes(s),j=>`tg(${i},${j},'ab')`,EM)}</div>`:''}
+ ${it.su?`<label style="margin-top:12px">${t('sl')}</label>${sel(i,'sl','sl',it)}<label style="margin-top:12px">${t(g=='m'?'nkm':'nk')}</label>${sel(i,'nk','nk',it)}<label style="margin-top:12px">${t('acct')}</label><div class="chips">${accChips(K('ac')+'_t',it.ac,s=>g!='m'||s.split('|')[1]!=='Lining'||(it.su&&it.su.split('|')[1]==='Blazer / coat'),j=>`tg(${i},${j},'ac')`)}</div>`:''}
+ ${it.bt?`<label style="margin-top:12px">${t('pn')}</label><div class="chips">${chips('pn',s=>it.pn==s,j=>`OD.it[${i}].pn=OD.it[${i}].pn==D.pn[${j}]?'':D.pn[${j}];vStep2()`,EM)}</div><label style="margin-top:12px">${t('accb')}</label><div class="chips">${accChips(K('ac')+'_b',it.ab||[],s=>s.split('|')[1]!=='Lining'||(g=='f'&&it.bt&&['Salwar','Plazzo','Umbrella salwar','Farsi plazzo'].includes(it.bt.split('|')[1])),j=>`tg(${i},${j},'ab')`)}</div>`:''}
  <label>${t('price')}</label><input inputmode="numeric" value="${E(it.pr)}" oninput="OD.it[${i}].pr=this.value;bl()"></div>`).join('')+
  `<button class="btn sec" onclick="OD.it.push(NI());vStep2()">${t('anot')}</button>
  <div class="card" style="margin-top:14px"><div class="g2"><div><label>${t('dl')}</label><input type="date" value="${OD.dl}" oninput="OD.dl=this.value"></div><div><label>${t('adv')}</label><input inputmode="numeric" value="${E(OD.adv)}" oninput="OD.adv=this.value;bl()"></div></div>
  <p><b>${t('tot')}: ₹<span id="tt">${tt}</span> · ${t('bal')}: ₹<span id="bl">${tt-(+OD.adv||0)}</span></b> <button class="btn sm sec" onclick="calc()">🧮</button></p>
+ ${custBal(OD.cid)>0?`<p class="mut">${t('prevbal')}: ₹${custBal(OD.cid)} · <b>${t('grand')}: ₹${tt-(+OD.adv||0)+custBal(OD.cid)}</b></p>`:''}
  <label>${t('nt')}</label><textarea rows="2" oninput="OD.nt=this.value">${E(OD.nt)}</textarea>
  
  <button class="btn" onclick="mk()">${t('create')}</button></div>`}
-function tg(i,j,f){f=f||'ac';const a=OD.it[i][f]=OD.it[i][f]||[],s=D['ac_'+OD.g][j],k=a.indexOf(s);k<0?a.push(s):a.splice(k,1);vStep2()}
+function tg(i,j,f){f=f||'ac';const a=OD.it[i][f]=OD.it[i][f]||[],s=D['ac_'+OD.g+(f=='ab'?'_b':'_t')][j],k=a.indexOf(s);k<0?a.push(s):a.splice(k,1);vStep2()}
+function accChips(list,selArr,filterFn,mkClick){const src=D[list];return src.filter(filterFn).map(s=>{const j=src.indexOf(s);return `<button class="chip ${selArr.includes(s)?'on':''}" onclick="${mkClick(j)}">${E(ln(s))}</button>`}).join('')+`<button class="chip add" onclick="addL('${list}')">＋</button>`}
 function bl(){const tt=OD.it.reduce((a,i)=>a+(+i.pr||0),0);$('#tt').textContent=tt;$('#bl').textContent=tt-(+OD.adv||0)}
 function mk(){const it=OD.it.filter(i=>i.su||i.bt).map(i=>({...i,pr:+i.pr||0}));if(!it.length){toast('pickit');return}
  const a=+OD.adv||0,o={n:++D.s.bn,cid:OD.cid,g:OD.g,d:today(),dl:OD.dl,it,m:{...OD.m},adv:a,s1:0,s2:0,h:[],pay:a?[{d:today(),a}]:[],nt:OD.nt||'',ur:0,w:''};
@@ -340,6 +348,8 @@ function recCanvas(o,c){const d=newDrawer(PXW);
  d.box(t('dl'),fd(o.dl)||'—',{fill:true,h:42,vfont:'bold 22px sans-serif'});d.hr();
  d.row(t('tot'),'₹'+tot(o));d.row(t('adv'),'₹'+o.adv);d.gap(4);
  d.box(t('bal'),'₹'+bal(o),{fill:true,h:44,vfont:'bold 24px sans-serif'});d.gap(6);
+ const pb=custBal(o.cid,o.n);
+ if(pb>0){d.row(t('prevbal'),'₹'+pb);d.gap(2);d.box(t('grand'),'₹'+(bal(o)+pb),{fill:true,h:44,vfont:'bold 24px sans-serif'});d.gap(4)}
  d.text(t('thanks'),{align:'center',font:'13px sans-serif'});
  return d.finish()}
 function slipCanvas(o,c){const d=newDrawer(PXW),mv=b=>D.ms.filter(dd=>o.m[dd.k]&&alw(dd,o.g)&&(b?BB.includes(dd.k):!BK.includes(dd.k)));
@@ -384,10 +394,11 @@ function und(n,p){const o=ord(n),k=p=='t'?'s1':'s2',i=o.h.map(x=>x.p).lastIndexO
 function ur(n){const o=ord(n);o.ur=!o.ur;save();ref(n)}
 function sw(n,v){ord(n).w=v;save();fillT()}
 function addPay(n){const o=ord(n);ask(t('payq'),v=>{const a=+v;if(a>0){o.pay=(o.pay||[]).concat({d:today(),a});o.adv=o.pay.reduce((x,p)=>x+p.a,0);save();ref(n)}})}
+function payCust(cid){ask(t('payq'),v=>{let amt=+v;if(!(amt>0))return;const ords=D.o.filter(o=>o.cid==cid&&bal(o)>0).sort((a,b)=>a.n-b.n);for(const o of ords){if(amt<=0)break;const take=Math.min(bal(o),amt);o.pay=(o.pay||[]).concat({d:today(),a:take});o.adv=(o.adv||0)+take;amt-=take}save();toast('saved');vRep()})}
 function ordView(n){const o=ord(n),c=cust(o),b=bal(o),rd=os(o)==4;VW=n;
  $('#sh').innerHTML=`<h2>#${onum(n)} ${sym(o.g)} ${E(c.n)} <button class="chip" style="float:right" onclick="ur(${n})">${o.ur?'★':'☆'}</button></h2><p class="mut">${E(c.p)} · ${E(c.a)}</p>
  <div class="g2"><div><div class="mut">${t('dl')}</div><b>${fd(o.dl)||'-'}</b></div><div><div class="mut">${t('bal')}</div><b>₹${b}</b> <span class="bd ${b<=0?'p':o.adv>0?'':'u'}">${t(pst(o))}</span></div></div>
- <p>${t('tot')} ₹${tot(o)} · ${t('adv')} ₹${o.adv} <button class="btn sm sec" onclick="addPay(${n})">＋ ${t('addp')}</button></p>${(o.pay||[]).map(p=>`<div class="mut">${fd(p.d)} — ₹${p.a}</div>`).join('')}
+ <p>${t('tot')} ₹${tot(o)} · ${t('adv')} ₹${o.adv} <button class="btn sm sec" onclick="addPay(${n})">＋ ${t('addp')}</button></p>${(o.pay||[]).map(p=>`<div class="mut">${fd(p.d)} — ₹${p.a}</div>`).join('')}${custBal(o.cid,o.n)>0?`<p class="mut">${t('prevbal')}: ₹${custBal(o.cid,o.n)}</p>`:''}
  ${hasT(o)?trk(o,'t'):''}${hasB(o)?trk(o,'b'):''}
  <h3>${t('orders')}</h3>${o.it.map(i=>`<div class="item"><div><b>${E(ln(i.su||'—'))}${i.bt?' + '+E(ln(i.bt)):''}${i.pn?' ('+E(ln(i.pn))+')':''}</b><div class="mut">${[i.ac.map(a=>ln(a)).join(', '),i.sl&&ln(i.sl),i.nk&&ln(i.nk)].filter(Boolean).map(E).join(' · ')}${(i.ab||[]).length?' | '+(i.ab||[]).map(a=>E(ln(a))).join(', '):''}</div></div><b>₹${i.pr}</b></div>`).join('')}
  <h3>${t('meas')}</h3>${D.ms.filter(d=>o.m[d.k]&&alw(d,o.g)).map(d=>`<div class="item"><span>${E(ln(lab(d,o.g)))}</span><b>${E(o.m[d.k])}</b></div>`).join('')}${o.nt?`<p>📝 ${E(o.nt)}</p>`:''}
@@ -412,7 +423,7 @@ function vRep(){const N={d:7,w:6,m:6,y:3}[RP],ks=[],ls=[],now=new Date();
  $('#mn').innerHTML=`<div class="card"><div class="chips">${['d','w','m','y'].map(x=>`<button class="chip ${RP==x?'on':''}" onclick="RP='${x}';vRep()">${t('r'+x)}</button>`).join('')}</div>
  <div class="sg" style="margin:12px 0 0"><div class="sb"><b>${cn}</b>${t('orders')}</div><div class="sb"><b>${sa[N-1]}</b>${t('earn')}</div><div class="sb"><b>${pa[N-1]}</b>${t('col')}</div><div class="sb"><b>${D.o.reduce((a,o)=>a+Math.max(0,bal(o)),0)}</b>${t('pend')}</div></div></div>
  <div class="card"><h2>${t('rp')}</h2>${bars(pa,ls,'#e0b04f')}</div><div class="card"><h2>${t('rs')}</h2>${bars(sa,ls,'#b8405a')}</div>
- <div class="card"><h2>${t('pendt')} (${pl.length})</h2>${pl.map(p=>`<div class="item"><div><b>${sym(p.c.g)} ${E(p.c.n)}</b><div class="mut">${E(p.c.p)}</div></div><div><b>₹${p.b}</b> ${p.c.p?`<a class="chip" target="_blank" rel="noopener" href="${waurl(p.o,p.c,'b')}">💬</a>`:''}</div></div>`).join('')||`<p class="mut">${t('nn')}</p>`}</div>`}
+ <div class="card"><h2>${t('pendt')} (${pl.length})</h2>${pl.map(p=>`<div class="item"><div><b>${sym(p.c.g)} ${E(p.c.n)}</b><div class="mut">${E(p.c.p)}</div></div><div style="display:flex;gap:6px;align-items:center"><b>₹${p.b}</b> <button class="chip on" onclick="payCust(${p.c.id})">💰 ${t('receive')}</button>${p.c.p?`<a class="chip" target="_blank" rel="noopener" href="${waurl(p.o,p.c,'b')}">💬</a>`:''}</div></div>`).join('')||`<p class="mut">${t('nn')}</p>`}</div>`}
 /* ---- settings ---- */
 let SD=null,SET=null;
 const sd=()=>{SD={shop:D.s.shop,own:D.s.own,ph:D.s.ph,ad:D.s.ad,em:D.s.em,tp:D.s.tp,px:D.s.px||'',L:D.s.L,stg:D.stg.map(x=>ln(x))}};
@@ -433,7 +444,10 @@ function vSet(){if(!SET){$('#mn').innerHTML=`<div class="card">${SETMENU.map(x=>
  if(SET=='shop'){const p=(k,f,ty)=>`<label>${t(k)}</label><input ${ty||''} value="${E(SD[f])}" oninput="SD.${f}=${f=='ph'?'cleanPhone(this.value).slice(0,10)':'this.value'};this.value=SD.${f}">`;
   $('#mn').innerHTML=`<div class="card">${back}<h2>🏪 ${t('prof')}</h2>${p('shop','shop')}${p('own','own')}${p('shopph','ph','inputmode="numeric" maxlength="10"')}<p id="phe" class="mut" style="color:#c8323c;display:none"></p>${p('shopad','ad')}${p('em','em')}<label>${t('px')}</label><input value="${E(SD.px)}" maxlength="5" style="text-transform:uppercase" oninput="SD.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${SD.tp==x[0]?'on':''}" onclick="SD.tp='${x[0]}';vSet()">${t(x[1])}</button>`).join('')}</div><button class="btn" onclick="saveProf()">✔ ${t('saveb')}</button><button class="btn sec" onclick="th()">🌓 ${t('theme')}</button>${ON&&U?`<button class="btn sec" onclick="CLOUD.out()">${t('sgn')}</button>`:''}</div>`;return}
  if(SET=='suit'){const gl=(D.s.tp!='g'?['f']:[]).concat(D.s.tp!='l'?['m']:[]);
-  $('#mn').innerHTML=`<div class="card">${back}<h2>🧵 ${t('lists')}</h2>${gl.map(g=>['su','bt','ac','sl','nk'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')).join('')}<label>${t('l_pn')}</label><div class="chips">${chips('pn',()=>0,()=>'',1)}</div></div>`;return}
+  $('#mn').innerHTML=`<div class="card">${back}<h2>🧵 ${t('lists')}</h2>${gl.map(g=>['su','bt'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')
+  +`<label>${sym(g)} ${t('acct')}</label><div class="chips">${chips('ac_'+g+'_t',()=>0,()=>'',1)}</div>`
+  +`<label>${sym(g)} ${t('accb')}</label><div class="chips">${chips('ac_'+g+'_b',()=>0,()=>'',1)}</div>`
+  +['sl','nk'].map(l=>`<label>${sym(g)} ${t('l_'+l)}</label><div class="chips">${chips(l+'_'+g,()=>0,()=>'',1)}</div>`).join('')).join('')}<label>${t('l_pn')}</label><div class="chips">${chips('pn',()=>0,()=>'',1)}</div></div>`;return}
  if(SET=='stage'){$('#mn').innerHTML=`<div class="card">${back}<h2>📍 ${t('stgs')}</h2>${SD.stg.map((x,i)=>`<input style="margin:3px 0" value="${E(x)}" oninput="SD.stg[${i}]=this.value">`).join('')}<button class="btn" onclick="saveStg()">✔ ${t('saveb')}</button></div>`;return}
  if(SET=='bk'){$('#mn').innerHTML=`<div class="card">${back}<h2>💾 ${t('bk')}</h2><p class="mut">${t(ON?'cloudon':'locsave')}</p><div class="chips"><button class="chip" onclick="xp('c')">⬇ ${t('home')}</button><button class="chip" onclick="xp('o')">⬇ ${t('orders')}</button><button class="chip" onclick="xp('p')">⬇ ${t('pay1')}</button></div>
  <button class="btn" onclick="bk()">${t('copy')}</button><textarea id="bt" rows="3" style="margin-top:10px"></textarea><button class="btn sec" onclick="rs()">${t('rest')}</button></div>`;return}}
@@ -446,23 +460,50 @@ function th(){const r=document.documentElement,dk=r.dataset.theme?r.dataset.them
 function bk(){const s=JSON.stringify(D,strip);$('#bt').value=s;$('#bt').select();try{navigator.clipboard.writeText(s)}catch(_){}}
 function rs(){try{const d=JSON.parse($('#bt').value);if(d&&d.c&&d.o&&d.s){D=d;fix();save();render()}}catch(_){$('#bt').value=''}}
 /* ---- login + profile ---- */
-let OB={n:'',p:'',e:'',s:'',a:'',t:'l',px:''};
+let OB={n:'',p:'',e:'',s:'',a:'',t:'l',px:'',dob:''};
 const msg=s=>{const e=$('#le');if(e)e.textContent=s};
-const gl2=()=>CLOUD&&CLOUD.google().catch(e=>msg(e.code||e.message));
-function gl(){window.CLOUD?CLOUD.google().catch(e=>msg(e.code||e.message)):msg('…')}
-function lem(mk){window.CLOUD?CLOUD.email($('#le1').value.trim(),$('#le2').value,mk).catch(e=>msg(e.code||e.message)):msg('…')}
-async function phs(){try{await CLOUD.phone($('#lp1').value.trim());msg('OTP ✔')}catch(e){msg(e.code||e.message)}}
-function phc(){CLOUD.code($('#lp2').value.trim()).catch(e=>msg(e.code||e.message))}
+function gl(){window.CLOUD?CLOUD.google().catch(e=>msg(authErr(e))):msg('…')}
+let AK='email',AM='in',PWVIS=0;
+function authErr(e){const c=e&&e.code||'';
+ if(c=='auth/email-already-in-use')return t('ealready');
+ if(c=='auth/weak-password')return t('weakpw');
+ if(c=='auth/invalid-email')return t('bademail');
+ if(c=='auth/wrong-password'||c=='auth/invalid-credential'||c=='auth/user-not-found')return t('wrongpw');
+ if(c=='auth/too-many-requests')return t('toomany');
+ return (e&&e.message)||t('autherr')}
+function authGo(){
+ const id=($('#ai1').value||'').trim(),pw=$('#ai2').value||'';
+ if(AK=='mobile'&&!validPhone(id)){msg(t('phbad'));return}
+ if(AK=='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)){msg(t('bademail'));return}
+ if(AM=='up'){if(pw.length<8){msg(t('weakpw'));return}if(pw!==($('#ai3').value||'')){msg(t('nomatch'));return}}
+ else if(!pw){msg(t('fill'));return}
+ const email=AK=='email'?id:cleanPhone(id)+'@phone.meradarzi.invalid';
+ msg('');
+ window.CLOUD?CLOUD.email(email,pw,AM=='up').catch(e=>msg(authErr(e))):msg('…');
+}
+function fpw(){const id=($('#ai1').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)){msg(t('bademail'));return}
+ window.CLOUD?CLOUD.reset(id).then(()=>msg(t('resetsent'))).catch(e=>msg(authErr(e))):msg('…')}
 function offc(){let u='';try{u=localStorage.getItem('md_last')}catch(_){}U={uid:u};loadD(KEY());lock();render()}
 function lock(){const e=$('#lk'),h=$('#sh3');let last='';try{last=localStorage.getItem('md_last')||''}catch(_){}
  const hd=`<div style="text-align:center">${mark(BR,72)}<div class="br" style="font-size:28px;color:var(--txt)">मेरा दर्ज़ी</div></div>`,lg=`<div class="chips" style="justify-content:center;margin:12px 0">${LN.map((n,i)=>`<button class="chip ${i==L()?'on':''}" onclick="D.s.L=${i};lsave();lock()">${n}</button>`).join('')}</div>`;
- if(ON&&!U){e.classList.add('on');h.innerHTML=hd+lg+`<button class="btn" onclick="gl()">G &nbsp;${t('gl')}</button><label>${t('em')}</label><input id="le1" type="email"><label>${t('pw')}</label><input id="le2" type="password"><div class="g2"><button class="btn" onclick="lem(0)">${t('enter')}</button><button class="btn sec" onclick="lem(1)">${t('cra')}</button></div><details style="margin-top:12px"><summary class="mut">${t('phn')}</summary><input id="lp1" inputmode="tel" placeholder="+91…"><button class="btn sec" onclick="phs()">${t('sotp')}</button><input id="lp2" inputmode="numeric" placeholder="OTP"><button class="btn sec" onclick="phc()">${t('cotp')}</button></details><p id="le" style="color:#c8323c"></p>${last?`<button class="btn sec" onclick="offc()">${t('coff')}</button>`:''}`;return}
+ if(ON&&!U){e.classList.add('on');
+  const idInput=AK=='email'?`<input id="ai1" type="email" placeholder="you@example.com">`:`<input id="ai1" inputmode="numeric" maxlength="10" placeholder="9876543210" oninput="this.value=cleanPhone(this.value).slice(0,10)">`;
+  h.innerHTML=hd+lg+`<button class="btn" onclick="gl()">G &nbsp;${t('gl')}</button>
+  <div class="chips" style="margin:14px 0 4px">${[['email','byEmail'],['mobile','byMobile']].map(x=>`<button class="chip ${AK==x[0]?'on':''}" onclick="AK='${x[0]}';msg('');lock()">${t(x[1])}</button>`).join('')}</div>
+  <label>${AK=='email'?t('em'):t('phone')}</label>${idInput}
+  <label>${t('pw')}</label><div class="pwwrap"><input id="ai2" type="${PWVIS?'text':'password'}"><button type="button" class="pweye" onclick="PWVIS=!PWVIS;lock()">${PWVIS?'🙈':'👁'}</button></div>
+  ${AM=='up'?`<label>${t('cpw')}</label><div class="pwwrap"><input id="ai3" type="${PWVIS?'text':'password'}"></div>`:''}
+  <p id="le" style="color:#c8323c"></p>
+  <button class="btn" onclick="authGo()">${t(AM=='up'?'cra':'enter')}</button>
+  <button class="btn sec" onclick="AM=AM=='up'?'in':'up';msg('');lock()">${t(AM=='up'?'haveacc':'newhere')}</button>
+  ${AK=='email'&&AM=='in'?`<button class="btn sec" onclick="fpw()">${t('fpw')}</button>`:''}
+  ${last?`<button class="btn sec" onclick="offc()">${t('coff')}</button>`:''}`;return}
  if(!D.s.setup){e.classList.add('on');if(U&&!OB.e)OB.e=U.email||'';if(U&&!OB.p)OB.p=U.phone||'';if(!OB.px)OB.px=suggestPx(OB.s,OB.n);
   const f=(k,key,ty)=>`<label>${t(k)}</label><input ${ty||''} value="${E(OB[key])}" oninput="OB.${key}=${key=='p'?'cleanPhone(this.value).slice(0,10)':'this.value'};this.value=OB.${key};${key=='s'?"if(!OB._pxm)OB.px=suggestPx(OB.s,OB.n)":''}">`;
-  h.innerHTML=hd+lg+`<h2>${t('ob')}</h2>${f('own','n')}${f('phone','p','inputmode="numeric" maxlength="10"')}${f('em','e','type="email"')}${f('shop','s')}${f('shopad','a')}<label>${t('px')}</label><input value="${E(OB.px)}" maxlength="5" style="text-transform:uppercase" oninput="OB._pxm=1;OB.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${OB.t==x[0]?'on':''}" onclick="OB.t='${x[0]}';lock()">${t(x[1])}</button>`).join('')}</div><p id="le" style="color:#c8323c"></p><button class="btn" onclick="obgo()">${t('saveb')}</button>`;return}
+  h.innerHTML=hd+lg+`<h2>${t('ob')}</h2>${f('own','n')}${f('phone','p','inputmode="numeric" maxlength="10"')}<label>${t('dob')}</label><input type="date" value="${E(OB.dob)}" oninput="OB.dob=this.value">${f('em','e','type="email"')}${f('shop','s')}${f('shopad','a')}<label>${t('px')}</label><input value="${E(OB.px)}" maxlength="5" style="text-transform:uppercase" oninput="OB._pxm=1;OB.px=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><p class="mut">${t('pxh')}</p><label>${t('tp')}</label><div class="chips">${[['l','tl'],['g','tg_'],['b','tb']].map(x=>`<button class="chip ${OB.t==x[0]?'on':''}" onclick="OB.t='${x[0]}';lock()">${t(x[1])}</button>`).join('')}</div><p id="le" style="color:#c8323c"></p><button class="btn" onclick="obgo()">${t('saveb')}</button>`;return}
  tab='track';e.classList.remove('on')}
 function obgo(){if(!OB.n.trim()){msg(t('fill'));return}if(!validPhone(OB.p)){msg(t('phbad'));return}OB.p=cleanPhone(OB.p);
- Object.assign(D.s,{own:OB.n.trim(),ph:OB.p.trim(),em:OB.e.trim(),shop:OB.s.trim(),ad:OB.a.trim(),tp:OB.t,px:(OB.px||suggestPx(OB.s,OB.n)).trim(),setup:1});save();tab='track';$('#lk').classList.remove('on');render()}
+ Object.assign(D.s,{own:OB.n.trim(),ph:OB.p.trim(),dob:OB.dob||'',em:OB.e.trim(),shop:OB.s.trim(),ad:OB.a.trim(),tp:OB.t,px:(OB.px||suggestPx(OB.s,OB.n)).trim(),setup:1});save();tab='track';$('#lk').classList.remove('on');render()}
 /* ---- start ---- */
 $('#hl').innerHTML=mark(BR,44);$('#sl').innerHTML=mark(BR,200);
 try{render();lock()}catch(e){console.error(e)}
