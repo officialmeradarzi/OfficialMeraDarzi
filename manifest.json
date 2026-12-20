@@ -1,6 +1,7 @@
 {
   "name": "Mera Darzi",
   "short_name": "Mera Darzi",
+  "description": "My App",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
